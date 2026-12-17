@@ -27,6 +27,7 @@
 			<Item>marine_snow</Item>
 			<Volume>1</Volume>
 			<Temp>68</Temp>
+			<Byproduct />
 		</Output>
 	</Outputs>
 </Recipe>

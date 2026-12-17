@@ -102,7 +102,7 @@ void Get_Node(const char* Path, const char* Data, const char* Label, int* Ct_Ptr
 		} else if (ktn_stricmp(Type, "solid")) {
 			(*Node_Ptr)[C1].Type = 2;
 		} else {
-			//fail
+			ktn_jump(I_No_Solid_Type, "xml parser failed to process \"type\"");
 		}
 		ktn_free(Type);
 		ktn_free(Subnodes[C1]);
@@ -128,7 +128,6 @@ void Load_XML() {
 		.Worth = Worthless,
 		.Danger = Harmless,
 		.Price = 0,
-		.Nutrition = 0,
 		.Chem_Energy = 0,
 		.Icon = Preload_Texture("core/images/items/none")
 	};
@@ -298,10 +297,21 @@ void Load_XML() {
 		Machine.Heating = Get_Boolean(Machine_File, "Heating");
 		Machine.Irradiating = Get_Boolean(Machine_File, "Irradiating");
 		Machine.Command = Get_Boolean(Machine_File, "Command");
+		Machine.Recipes = 0;
+		Machine.Has_Recipes = Get_Boolean(Machine_File, "Has_Recipes");
+		if (Machine.Has_Recipes) {
+			Machine.Terminal_Shorthand = get_str("Shorthand");
+		}
+		strcpy(Machine.Terminal_Name, Machine.Name);
+		for (int C2 = 0; C2 < strlen(Machine.Terminal_Name); C2++) {
+			if (Machine.Terminal_Name[C2] == ' ' || Machine.Terminal_Name[C2] == '-') {
+				Machine.Terminal_Name[C2] = '_';
+			}
+		}
 		if (Get_Boolean(Machine_File, "Fluid_Processor")) {
 			Get_Node(Raw_Names[C1], Machine_File, "Input", &Machine.Input_Ct, &Machine.Inputs, F_In);
 			Get_Node(Raw_Names[C1], Machine_File, "Output", &Machine.Output_Ct, &Machine.Outputs, F_Out);
-			Machine.Neutral_Ct = get_int("Neutral_Ct");
+			Get_Node(Raw_Names[C1], Machine_File, "Neutral", &Machine.Neutral_Ct, &Machine.Neutrals, F_Either);
 		}
 		Machine.Has_Audio = Get_Boolean(Machine_File, "Has_Audio");
 		if (Machine.Has_Audio) {
@@ -371,6 +381,10 @@ void Load_XML() {
 		Item.Name = get_str("Name");
 		Item.Index = get_str("Index");
 		Item.Path = get_str("Path");
+		Item.Solid = Get_Boolean(Item_File, "Solid");
+		if (Item.Solid) {
+			Item.Belt_Path = get_str("Belt_Path");
+		}
 		Item.Uniform = Get_Boolean(Item_File, "Uniform");
 		if (Item.Uniform) {
 			Item.Primary.r = get_int("R1");
@@ -382,7 +396,6 @@ void Load_XML() {
 		}
 		Item.Price = get_int("Price");
 		Item.Chem_Energy = get_int("Chem_Energy");
-		Item.Nutrition = get_int("Nutrition") * 0.01f;
 		char* Danger = get_str("Hazard");
 		if (ktn_stricmp(Danger, "none")) {
 			Item.Danger = Harmless;
@@ -423,8 +436,6 @@ void Load_XML() {
 		char* Subtype = get_str("Type");
 		if (ktn_stricmp(Subtype, "both")) {
 			Recipe.Type = 0;
-		} else if (ktn_stricmp(Subtype, "in")) {
-			Recipe.Type = 1;
 		} else if (ktn_stricmp(Subtype, "out")) {
 			Recipe.Type = 2;
 		} else {
@@ -443,6 +454,12 @@ void Load_XML() {
 		Recipe.Power = get_int("Power");
 		char* Carrier = get_str("Parent");
 		Recipe.Machine = Get_Machine(Carrier);
+		if (!Recipe.Machine) {
+			char Carrier[128];
+			snprintf(Carrier, sizeof(Carrier), "xml parser failed to process \"Parent\" at \"%s\"", Raw_Names[C1]);
+			ktn_jump(I_No_Machine, Carrier);
+		}
+		Recipe.Machine->Recipes++;
 		ktn_free(Carrier);
 		char** IO_Carrier = Find_Multiple(Raw_Names[C1], Recipe_File, "Input", Recipe.Machine->Input_Ct);
 		for (int C2 = 0; C2 < Recipe.Machine->Input_Ct; C2++) {
@@ -470,9 +487,22 @@ void Load_XML() {
 			ktn_free(Name);
 			Recipe.Output_Counts[C2] = Get_Float(Raw_Names[C1], IO_Carrier[C2], "Volume");
 			Recipe.Output_Temps[C2] = Get_Float(Raw_Names[C1], IO_Carrier[C2], "Temp");
+			Recipe.Output_Importances[C2] = !Get_Boolean(IO_Carrier[C2], "Byproduct");
 			ktn_free(IO_Carrier[C2]);
 		}
 		ktn_free(IO_Carrier);
+		int Index = 0;
+		memset(Recipe.Name, 0, sizeof(Recipe.Name));
+		for (int C2 = 0; C2 < Recipe.Machine->Output_Ct; C2++) {
+			if (ktn_stricmp(Recipe.Output_Items[C2]->Index, Metadata.Null_Item.Index) || !Recipe.Output_Importances[C2]) {
+				continue;
+			}
+			if (Index > 0) {
+				strcat(Recipe.Name, " & ");
+			}
+			strcat(Recipe.Name, Recipe.Output_Items[C2]->Name);
+			Index++;
+		}
 		#undef get_str
 		#undef get_int
 		#undef Recipe
@@ -480,6 +510,18 @@ void Load_XML() {
 		ktn_free(Raw_Names[C1]);
 	}
 	ktn_free(Raw_Names);
+	for (int C1 = 0; C1 < Core.Machines; C1++) {
+		if (Metadata.Machines[C1].Recipes < 2 && Metadata.Machines[C1].Has_Recipes) {
+			char Carrier[64];
+			snprintf(Carrier, sizeof(Carrier), "machine \"%s\" should not have \"Has_Recipes\" tag", Metadata.Machines[C1].Index);
+			ktn_jump(I_Wrong_Has_Machines, Carrier);
+		}
+		if (Metadata.Machines[C1].Recipes >= 2 && !Metadata.Machines[C1].Has_Recipes) {
+			char Carrier[64];
+			snprintf(Carrier, sizeof(Carrier), "machine \"%s\" should have \"Has_Recipes\" tag", Metadata.Machines[C1].Index);
+			ktn_jump(I_Wrong_Has_Machines, Carrier);
+		}
+	}
 	Raw_Names = Find_Multiple("registrar", Registrar, "Fish", Core.Fishes);
 	Metadata.Fish = calloc(Core.Fishes, sizeof(Fish_Data));
 	for (int C1 = 0; C1 < Core.Fishes; C1++) {

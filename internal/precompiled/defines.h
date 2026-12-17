@@ -8,7 +8,7 @@
 #define ktn_c_water 1
 #define ktn_captions 6
 #define ktn_channels 1
-#define ktn_cmd_max 16
+#define ktn_cmd_max 64
 #define ktn_cnc_swipe 1.0f
 #define ktn_days 7
 #define ktn_docklinks 16
@@ -26,7 +26,6 @@
 #define ktn_invalid -1
 #define ktn_json_max 8
 #define ktn_keybinds 14
-#define ktn_large_cap 30
 #define ktn_log_max 11
 #define ktn_logs 3
 #define ktn_ocean_size 1024
@@ -35,7 +34,6 @@
 #define ktn_pi 3.141592658579f
 #define ktn_quirks 4
 #define ktn_recipe_types 3
-#define ktn_reinforced_cap 5
 #define ktn_room_temp 65
 #define ktn_savefiles 4
 #define ktn_scalar_max 6

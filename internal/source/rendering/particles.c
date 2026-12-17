@@ -16,9 +16,10 @@ void Push_Particle(const int Type, const Point Pos, const Point Subpos, const fl
 }
 
 void Wipe_Grid() {
-	for (int X = 0; X < ktn_grid_size; X++) {
-		for (int Y = 0; Y < ktn_grid_size; Y++) {
-			ktn_free(Particle_Grid[X][Y]);
+	Point Pos;
+	for (Pos.X = 0; Pos.X < ktn_grid_size; Pos.X++) {
+		for (Pos.Y = 0; Pos.Y < ktn_grid_size; Pos.Y++) {
+			ktn_free(Particle_Grid[pt(Pos)]);
 		}
 	}
 }

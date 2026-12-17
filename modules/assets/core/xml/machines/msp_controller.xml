@@ -10,7 +10,6 @@
 	<Fee>1</Fee>
 	<Nonrotatable />
 	<Modular />
-	<Interactable />
 	<Width>1</Width>
 	<Height>1</Height>
 	<Power_Type>none</Power_Type>

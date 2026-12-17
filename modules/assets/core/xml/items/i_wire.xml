@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Item>
+	<Name>insulated wire</Name>
+	<Index>coated_wire</Index>
+	<Path>core/images/items/i_wire</Path>
+	<Hazard>none</Hazard>
+	<Price>25</Price>
+	<Chem_Energy>0</Chem_Energy>
+	<Solid />
+	<Belt_Path>core/images/subitems/i_wire</Belt_Path>
+</Item>

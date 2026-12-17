@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="US-ASCII"?>
 <Registrar>
-	<Machine_Ct>55</Machine_Ct>
+	<Machine_Ct>57</Machine_Ct>
 	<Machines>
 		<Machine>core/xml/machines/r_pipe</Machine>
 		<Machine>core/xml/machines/r_pump</Machine>
@@ -57,16 +57,16 @@
 		<Machine>core/xml/machines/pump</Machine>
 		<Machine>core/xml/machines/sorter</Machine>
 		<Machine>core/xml/machines/c_belt</Machine>
+		<Machine>core/xml/machines/extruder</Machine>
+		<Machine>core/xml/machines/press</Machine>
 	</Machines>
-	<Item_Ct>128</Item_Ct>
+	<Item_Ct>132</Item_Ct>
 	<Items>
-		<Item>core/xml/items/bars/bricks</Item>
 		<Item>core/xml/items/bars/g_bars</Item>
 		<Item>core/xml/items/bars/i_bars</Item>
 		<Item>core/xml/items/bars/pe_bars</Item>
 		<Item>core/xml/items/bars/pp_bars</Item>
 		<Item>core/xml/items/bars/pvc_bars</Item>
-		<Item>core/xml/items/bars/r_bricks</Item>
 		<Item>core/xml/items/bars/s_bars</Item>
 		<Item>core/xml/items/bars/si_bars</Item>
 		<Item>core/xml/items/bars/t_bars</Item>
@@ -119,7 +119,6 @@
 		<Item>core/xml/items/uranium/uh_unenriched</Item>
 		<Item>core/xml/items/uranium/uhb_enriched</Item>
 		<Item>core/xml/items/uranium/uhm_enriched</Item>
-		<Item>core/xml/items/uranium/uhp_enriched</Item>
 		<Item>core/xml/items/uranium/uhp_enriched</Item>
 		<Item>core/xml/items/zirconium/z_dioxide</Item>
 		<Item>core/xml/items/zirconium/z_hydroxide</Item>
@@ -188,19 +187,30 @@
 		<Item>core/xml/items/chairs</Item>
 		<Item>core/xml/items/c_monoxide</Item>
 		<Item>core/xml/items/h_sinks</Item>
+		<Item>core/xml/items/wire</Item>
+		<Item>core/xml/items/i_wire</Item>
+		<Item>core/xml/items/bricks</Item>
+		<Item>core/xml/items/r_bricks</Item>
+		<Item>core/xml/items/stators</Item>
+		<Item>core/xml/items/rotors</Item>
+		<Item>core/xml/items/motors</Item>
 	</Items>
-	<Recipe_Ct>106</Recipe_Ct>
+	<Recipe_Ct>117</Recipe_Ct>
 	<Recipes>
 		<Recipe>core/xml/recipes/centrifuge/cc_beuf6</Recipe>
 		<Recipe>core/xml/recipes/centrifuge/cc_peuf6</Recipe>
 		<Recipe>core/xml/recipes/centrifuge/cc_meuf6</Recipe>
 		<Recipe>core/xml/recipes/centrifuge/cc_euf6</Recipe>
-		<Recipe>core/xml/recipes/cnc/cnc_gudpellets</Recipe>
 		<Recipe>core/xml/recipes/cnc/cnc_ihsinks</Recipe>
+		<Recipe>core/xml/recipes/cnc/cnc_motors</Recipe>
 		<Recipe>core/xml/recipes/cnc/cnc_pechairs</Recipe>
 		<Recipe>core/xml/recipes/cnc/cnc_ppchairs</Recipe>
 		<Recipe>core/xml/recipes/cnc/cnc_pvcchairs</Recipe>
+		<Recipe>core/xml/recipes/cnc/cnc_rotors</Recipe>
 		<Recipe>core/xml/recipes/cnc/cnc_shsinks</Recipe>
+		<Recipe>core/xml/recipes/cnc/cnc_stators1</Recipe>
+		<Recipe>core/xml/recipes/cnc/cnc_stators2</Recipe>
+		<Recipe>core/xml/recipes/cnc/cnc_stators3</Recipe>
 		<Recipe>core/xml/recipes/cnc/cnc_zhsinks</Recipe>
 		<Recipe>core/xml/recipes/cnc/cnc_ufassemblies</Recipe>
 		<Recipe>core/xml/recipes/cnc/cnc_ufrods</Recipe>
@@ -212,6 +222,9 @@
 		<Recipe>core/xml/recipes/electrolytic/ep_hnaocl</Recipe>
 		<Recipe>core/xml/recipes/electrolytic/ep_ho</Recipe>
 		<Recipe>core/xml/recipes/electrolytic/ep_nacl</Recipe>
+		<Recipe>core/xml/recipes/extruder/e_wire1</Recipe>
+		<Recipe>core/xml/recipes/extruder/e_wire2</Recipe>
+		<Recipe>core/xml/recipes/extruder/e_wire3</Recipe>
 		<Recipe>core/xml/recipes/filter/fp_algae</Recipe>
 		<Recipe>core/xml/recipes/filter/fp_snow</Recipe>
 		<Recipe>core/xml/recipes/furnace/eaf_lsilicon</Recipe>
@@ -221,6 +234,7 @@
 		<Recipe>core/xml/recipes/kiln/k_gscrap</Recipe>
 		<Recipe>core/xml/recipes/kiln/k_gudpellets</Recipe>
 		<Recipe>core/xml/recipes/kiln/k_iscrap</Recipe>
+		<Recipe>core/xml/recipes/kiln/k_msnow</Recipe>
 		<Recipe>core/xml/recipes/kiln/k_peplastic</Recipe>
 		<Recipe>core/xml/recipes/kiln/k_ppplastic</Recipe>
 		<Recipe>core/xml/recipes/kiln/k_pvc</Recipe>
@@ -248,6 +262,8 @@
 		<Recipe>core/xml/recipes/lathe/l_zbar</Recipe>
 		<Recipe>core/xml/recipes/mixer/fm_edichloride</Recipe>
 		<Recipe>core/xml/recipes/mixer/fm_hcl</Recipe>
+		<Recipe>core/xml/recipes/mixer/fm_iwire1</Recipe>
+		<Recipe>core/xml/recipes/mixer/fm_iwire2</Recipe>
 		<Recipe>core/xml/recipes/mixer/fm_jfuel</Recipe>
 		<Recipe>core/xml/recipes/mixer/fm_oleum</Recipe>
 		<Recipe>core/xml/recipes/mixer/fm_qdiesel</Recipe>
@@ -259,7 +275,6 @@
 		<Recipe>core/xml/recipes/mixer/fm_zhydroxide</Recipe>
 		<Recipe>core/xml/recipes/mixer/fm_zscrap</Recipe>
 		<Recipe>core/xml/recipes/mixer/fm_ztetrachloride</Recipe>
-		<Recipe>core/xml/recipes/molder/m_clay</Recipe>
 		<Recipe>core/xml/recipes/molder/m_lava</Recipe>
 		<Recipe>core/xml/recipes/molder/m_lglass</Recipe>
 		<Recipe>core/xml/recipes/molder/m_liron</Recipe>
@@ -272,6 +287,8 @@
 		<Recipe>core/xml/recipes/polymerizer/p_peplastic</Recipe>
 		<Recipe>core/xml/recipes/polymerizer/p_ppplastic</Recipe>
 		<Recipe>core/xml/recipes/polymerizer/p_pvc</Recipe>
+		<Recipe>core/xml/recipes/press/p_gudpellets</Recipe>
+		<Recipe>core/xml/recipes/press/p_rbricks</Recipe>
 		<Recipe>core/xml/recipes/roller/r_ibar</Recipe>
 		<Recipe>core/xml/recipes/roller/r_iplates</Recipe>
 		<Recipe>core/xml/recipes/roller/r_pebar</Recipe>

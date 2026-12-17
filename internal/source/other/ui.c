@@ -4,7 +4,6 @@ void (*Interface_Functions[15])(Point Pos) = {
 	Render_Help,
 	Render_Shop,
 	Render_Daily_Report,
-	Render_MSP_Controller,
 	Render_S_Dock,
 	Render_H_Exchanger,
 	Render_M_Generator,
@@ -15,7 +14,8 @@ void (*Interface_Functions[15])(Point Pos) = {
 	Render_Genetics,
 	Render_Perks,
 	Render_Time,
-	Render_Start_Game
+	Render_Start_Game,
+	Render_General
 };
 
 void Clear_Renderer() {
@@ -82,12 +82,7 @@ void Render_Blueprint(int Size_X, int Size_Y) {
 			}
 			if ((Hitbox.x + Hitbox.w <= ktn_fscale((ktn_grid_size * Core.Tile_Size) - Core.Camera.X) && Hitbox.y + Hitbox.h <= ktn_fscale((ktn_grid_size *
 				Core.Tile_Size) - Core.Camera.Y)) || (Size_X != 2 && Size_Y != 2)) {
-				bool Placeable = Check_Clearance((Point){ Column, Row }, Size_X, Size_Y);
-				if ((Data.CMD_Placed && Interface.Item->Command) || (Pool_Ct >= 16 && ktn_stricmp(Interface.Item->Index, "spawning_controller")) ||
-					(Interface.Item->Prerequisite && !Interface.Item->Prerequisite->Owned) || (Interface.Item->Edge_Needed && Row != 0) || (Dock_Ct >= 16 &&
-					ktn_stricmp(Interface.Item->Index, "sub_dock"))) {
-					Placeable = false;
-				}
+				bool Placeable = Check_Clearance((Point){ Column, Row }, Size_X, Size_Y) && Is_Placeable((Point){ Column, Row });
 				if (Placeable) {
 					Render_Outline(Hitbox, Colors.Pure_White, 1);
 				} else {

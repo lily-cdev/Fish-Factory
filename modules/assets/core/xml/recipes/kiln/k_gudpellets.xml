@@ -4,7 +4,7 @@
 	<Type>both</Type>
 	<Shuffling_Barred />
 	<Time>5</Time>
-	<Power>200000</Power>
+	<Power>400000</Power>
 	<Parent>kiln</Parent>
 	<Inputs>
 		<Input>
@@ -12,8 +12,8 @@
 			<Volume>2.0</Volume>
 		</Input>
 		<Input>
-			<Item>none</Item>
-			<Volume>0</Volume>
+			<Item>hydrogen</Item>
+			<Volume>0.1</Volume>
 		</Input>
 	</Inputs>
 	<Outputs>

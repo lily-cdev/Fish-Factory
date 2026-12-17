@@ -11,11 +11,11 @@
 	<Fee>2</Fee>
 	<Width>2</Width>
 	<Height>2</Height>
-	<Rot_ID />
 	<Power_Type>in</Power_Type>
 	<Power_Capacity>1500</Power_Capacity>
 	<Anchor_X>70</Anchor_X>
 	<Anchor_Y>40</Anchor_Y>
+	<Rot_ID />
 	<Fluid_Processor />
 	<Input_Ct>0</Input_Ct>
 	<Output_Ct>2</Output_Ct>

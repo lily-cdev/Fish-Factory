@@ -6,5 +6,6 @@
 	<Hazard>none</Hazard>
 	<Price>5</Price>
 	<Chem_Energy>27200</Chem_Energy>
-	<Nutrition>70</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/m_snow</Belt_Path>
 </Item>

@@ -2,16 +2,10 @@
 <Item>
 	<Name>iron scraps</Name>
 	<Index>iron_scrap</Index>
-	<Path>core/images/items/scrap_base</Path>
-	<Uniform />
-	<R1>153</R1>
-	<G1>158</G1>
-	<B1>152</B1>
-	<R2>203</R2>
-	<G2>205</G2>
-	<B2>205</B2>
+	<Path>core/images/items/i_scraps</Path>
 	<Hazard>none</Hazard>
 	<Price>0</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/i_scraps</Belt_Path>
 </Item>

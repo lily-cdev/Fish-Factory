@@ -13,5 +13,6 @@
 	<Hazard>none</Hazard>
 	<Price>681</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/sheet_base</Belt_Path>
 </Item>

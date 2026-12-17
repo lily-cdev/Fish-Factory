@@ -6,5 +6,6 @@
     <Price>171</Price>
 	<Hazard>low</Hazard>
     <Chem_Energy>0</Chem_Energy>
-    <Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/z_hydroxide</Belt_Path>
 </Item>

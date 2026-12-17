@@ -17,6 +17,7 @@
 			<Item>glass_scrap</Item>
 			<Volume>1.0</Volume>
 			<Temp>68</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>glass_rod</Item>

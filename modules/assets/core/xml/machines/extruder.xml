@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Machine>
+	<Name>extruder</Name>
+	<Desc>Manufactures wire via hot-extruding.</Desc>
+	<Index>extruder</Index>
+	<Parent>processing</Parent>
+	<Texture_Type>kiln</Texture_Type>
+	<Kiln_X>10</Kiln_X>
+	<Kiln_Y>24</Kiln_Y>
+	<Kiln_W>6</Kiln_W>
+	<Kiln_H>6</Kiln_H>
+	<Path>core/images/machines/extruder</Path>
+	<Price>840</Price>
+	<Fee>1</Fee>
+	<Width>2</Width>
+	<Height>1</Height>
+	<Power_Type>in</Power_Type>
+	<Power_Capacity>48000</Power_Capacity>
+	<Anchor_X>67</Anchor_X>
+	<Anchor_Y>27</Anchor_Y>
+	<Rot_ID />
+	<Has_Recipes />
+	<Shorthand>extruder</Shorthand>
+	<Fluid_Processor />
+	<Input_Ct>1</Input_Ct>
+	<Inputs>
+		<Input>
+			<X>0</X>
+			<Y>0</Y>
+			<Dir>left</Dir>
+			<Cap>3</Cap>
+			<Type>solid</Type>
+		</Input>
+	</Inputs>
+	<Output_Ct>1</Output_Ct>
+	<Outputs>
+		<Output>
+			<X>1</X>
+			<Y>0</Y>
+			<Dir>right</Dir>
+			<Cap>3</Cap>
+			<Type>solid</Type>
+		</Output>
+	</Outputs>
+	<Neutral_Ct>0</Neutral_Ct>
+	<Has_Audio />
+	<Run_Audio>core/audio/machines/kiln</Run_Audio>
+	<Has_Emitter />
+	<Emitter_Ct>1</Emitter_Ct>
+	<Emitters>
+		<Emitter>
+			<X>13</X>
+			<Y>27</Y>
+			<Rate>2</Rate>
+			<Lifetime>3</Lifetime>
+			<Dir>120</Dir>
+			<Spread>5</Spread>
+			<Speed>50</Speed>
+			<Path>core/images/effects/smoke</Path>
+			<Endscale>2.5</Endscale>
+			<Fading />
+		</Emitter>
+	</Emitters>
+</Machine>

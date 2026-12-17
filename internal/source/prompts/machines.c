@@ -1,62 +1,5 @@
 #include <ui.h>
 
-void Render_MSP_Controller(Point Pos) {
-	Render_Backing();
-	int Size = Fishlinks[(int)Data.Settings_Grid[pt(Pos)][5]].Size;
-	if (Size > 3) {
-		UI_Link Links[ktn_perm_buttons + 4] = {
-			(UI_Link){ MSP_TInfo, .Param.Pos = Pos },
-			(UI_Link){ MSP_FInfo, .Param.Pos = Pos },
-			(UI_Link){ MSP_Fill, .Param.Pos = Pos },
-			(UI_Link){ MSP_Empty, .Param.Pos = Pos }
-		};
-		Render_Sidebuttons(&Textures.MSP_Buttons, &Rects.MSP_Buttons, Links);
-		Render_Slider(1, 1, 2, (Point){ 475, 240 }, 110, Colors.Cherry_Blossom, Colors.Pure_White, false);
-		if (Interface.Engagement == 0) {
-			char* Parameters[5][4] = {
-				{ "tank_info", ktn_null_string },
-				{ "fish_info", ktn_null_string },
-				{ "autofill", ktn_null_string },
-				{ "drain_pool", ktn_null_string },
-				{ ktn_null_string }
-			};
-			for (int C1 = 0; C1 < 5; C1++) {
-				for (int C2 = 0; C2 < ktn_veclen(Parameters[C1]) + 1; C2++) {
-					strcpy(Buffers.Parameters[C1][C2], Parameters[C1][C2]);
-				}
-			}
-			int Command_Types[5] = {
-				Get_Data,
-				Get_Data,
-				Execute,
-				Execute,
-				ktn_terminator
-			};
-			ktn_memcpy(Buffers.Commands, Command_Types, sizeof(Command_Types));
-			Process_Commands();
-		} else {
-			char Parameters[4][ktn_param_max] = { "set_fish" };
-			strcpy(Parameters[1], Interface.Slider_Texts[1][Interface.Slider_Positions[1]]);
-			strcpy(Parameters[2], ktn_null_string);
-			Return_Command(Execute, 4, Parameters);
-			//tick
-		}
-		Render_Necessities("modular_spawning_pool", "pool");
-	} else if (Size == -6) {
-		Print_Fatal_Error(Too_Many_Inputs);
-	} else if (Size == -5) {
-		Print_Fatal_Error(Missing_Input);
-	} else if (Size == -4) {
-		Print_Fatal_Error(Too_Many_Outputs);
-	} else if (Size == -3) {
-		Print_Fatal_Error(Missing_Output);
-	} else if (Size == -2) {
-		Print_Fatal_Error(Too_Many_Controllers);
-	} else if (Size < 4) {
-		Print_Fatal_Error(Missing_Pool);					
-	}
-}
-
 void Render_S_Dock(Point Pos) {
 	Render_Backing();
 	UI_Link Links[ktn_perm_buttons + 7] = {
@@ -142,10 +85,47 @@ void Render_MT_Input(Point Pos) {
 	} else {
 		Render_Sidebuttons(&Textures.MT_Buttons, &Rects.MT_Buttons, Links);
 	}
-	strncpy(Buffers.Parameters[0][0], "diagnostics", sizeof(Buffers.Parameters[0][0]));
-	strncpy(Buffers.Parameters[0][1], ktn_null_string, sizeof(Buffers.Parameters[0][1]));
+	strcpy(Buffers.Parameters[0][0], "diagnostics");
+	strcpy(Buffers.Parameters[0][1], ktn_null_string);
 	Buffers.Commands[0] = Get_Data;
 	Buffers.Commands[1] = ktn_terminator;
 	Process_Commands();
 	Render_Necessities("modular_turbine", "turbine");
+}
+
+void Render_General(Point Pos) {
+	Render_Backing();
+	Machine_Ptr Machine = Visual_To_Machine(Data.Visual_Grid[pt(Pos)]);
+	if (!Machine) {
+		return;
+	}
+	if (Interface.Subprompt_Identifier == ktn_invalid) {
+		UI_Link Links[ktn_perm_buttons + 2] = {
+			(UI_Link){ Gen_Diagnostics, .Param.Pos = Pos },
+			(UI_Link){ Gen_Set, .Param.Pos = Pos }
+		};
+		Render_Sidebuttons(&Textures.Gen_Buttons, &Rects.Gen_Buttons, Links);
+		strcpy(Buffers.Parameters[0][0], "diagnostics");
+		strcpy(Buffers.Parameters[0][1], ktn_null_string);
+		strcpy(Buffers.Parameters[1][0], "edit_recipe");
+		strcpy(Buffers.Parameters[1][1], ktn_null_string);
+		Buffers.Commands[0] = Get_Data;
+		Buffers.Commands[1] = Execute;
+		Buffers.Commands[2] = ktn_terminator;
+		Process_Commands();
+	} else if (Interface.Subprompt_Identifier == 0) {
+		for (int C1 = 0; C1 < Machine->Recipes; C1++) {
+			Machine->Button_Links[C1].Param.Pos = Pos;
+			strcpy(Buffers.Parameters[C1][0], "set_recipe");
+			char Carrier[3];
+			To_Code(C1, Carrier);
+			strcpy(Buffers.Parameters[C1][1], Carrier);
+			strcpy(Buffers.Parameters[C1][2], ktn_null_string);
+			Buffers.Commands[C1] = Execute;
+		}
+		Buffers.Commands[Machine->Recipes] = ktn_terminator;
+		Render_Sidebuttons(&Machine->Button_Textures, &Machine->Button_Rects, Machine->Button_Links);		
+		Process_Commands();
+	}
+	Render_Necessities(Machine->Terminal_Name, Machine->Terminal_Shorthand);
 }

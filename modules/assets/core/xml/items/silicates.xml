@@ -6,5 +6,6 @@
 	<Hazard>none</Hazard>
 	<Price>4</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/silicates</Belt_Path>
 </Item>

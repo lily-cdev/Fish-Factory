@@ -125,8 +125,9 @@ void Update_Pipes() {
 	for (int C1 = 0; C1 < Pipes.Length; C1++) {
 		Point Start = { Pipes.Data[C1].X1, Pipes.Data[C1].Y1 };
 		Point End = { Pipes.Data[C1].X2, Pipes.Data[C1].Y2 };
-		if ((Data.Types_Grid[pt(Start)] == T_Solid && Data.Types_Grid[pt(End)] != T_Liquid) || (Data.Types_Grid[pt(End)] == T_Solid && Data.Types_Grid[
-			pt(Start)] != T_Liquid)) {
+		if (((Data.Types_Grid[pt(Start)] == T_Solid && Data.Types_Grid[pt(End)] != T_Liquid) || (Data.Types_Grid[pt(End)] == T_Solid && Data.Types_Grid[
+			pt(Start)] != T_Liquid)) && Data.Data_Grid[Pipes.Data[C1].X1][Pipes.Data[C1].Y1][Stored_Fluids] > ktn_epsilon && !ktn_stricmp(Data.Items_Grid[
+			Pipes.Data[C1].X1][Pipes.Data[C1].Y1], Metadata.Null_Item.Index)) {
 			float Allowed = Data.Data_Grid[Pipes.Data[C1].X1][Pipes.Data[C1].Y1][Stored_Fluids];
 			Allowed = fminf(Data.Data_Grid[Pipes.Data[C1].X2][Pipes.Data[C1].Y2][Fluid_Cap] - Data.Data_Grid[Pipes.Data[C1].X2][Pipes.Data[C1].Y2][Stored_Fluids],
 				Allowed);

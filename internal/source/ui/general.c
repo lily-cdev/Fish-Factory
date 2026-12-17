@@ -1,84 +1,66 @@
 #include <ui.h>
 
 void Render_Toolbar() {
-	if (Interface.Tool != T_Building) {
-		return;
-	}
-	if (!Interface.Item) {
-		Interface.Item = Get_Machine("heavy_pipe");
-	}
-	char Machine_Text[64];
-	char Price_Query[64];
-	Abbreviate_Number(Interface.Queried_Price, Price_Query, sizeof(Price_Query));
-	snprintf(Machine_Text, sizeof(Machine_Text), "%s | %sLA", Interface.Item->Name, Price_Query);
-	SDL_Texture* Machine_Texture = Render_Text(F_Subtext, Machine_Text, Colors.Abyss_Black);
-	float Y = ktn_fscale((Interface.Bar_Up) ? 265.0f : 290.0f);
-	float Height = TTF_GetFontHeight(Fonts.Faces[F_Subtext]) + ktn_fscale(18.0f);
-	float Padding = ktn_fscale(16.0f);
-	float Root_X = ktn_fscale(312.0f) - (Machine_Texture->w * 0.5f);
-	float Root_Width = Machine_Texture->w + Padding;
-	SDL_FRect Machine_Rectangle = { Root_X, Y, Root_Width, Height };
-	Set_Renderer_Color(Colors.Dark_Grey);
-	SDL_RenderFillRect(Core.Renderer, &Machine_Rectangle);
-	Machine_Rectangle = Inline_Rect(Machine_Rectangle, 4);
-	Set_Renderer_Color(Colors.Light_Grey);
-	SDL_RenderFillRect(Core.Renderer, &Machine_Rectangle);
-	Clear_Renderer();
-	Machine_Rectangle.x += ktn_fscale(4.0f);
-	Machine_Rectangle.y += ktn_fscale(4.0f);
-	Machine_Rectangle.w = Machine_Texture->w;
-	Machine_Rectangle.h = Machine_Texture->h;
-	Render_Texture(Machine_Texture, &Machine_Rectangle);
-	ktn_free_texture(Machine_Texture);
-	Interface.Looper.X = ktn_invalid;
-	Interface.Looper.Y = ktn_invalid;
-	for (int C1 = 0; C1 < ktn_subcategories; C1++) {
-		for (int C2 = 0; C2 < ktn_veclen(Metadata.Subcontents[C1]); C2++) {
-			if (ktn_stricmp(Interface.Item->Index, Metadata.Subcontents[C1][C2])) {
-				Interface.Looper.X = C1;
-				Interface.Looper.Y = C2;
+	float Center_Y = (Interface.Bar_Up) ? 265.0f : 300.0f;
+	float Height = (float)TTF_GetFontHeight(Fonts.Faces[F_Subtext]) / Settings.Scalar;
+	if (Interface.Tool == T_Building) {
+		if (!Interface.Item) {
+			Interface.Item = Get_Machine("heavy_pipe");
+		}
+		char Machine_Text[64];
+		char Price_Query[64];
+		Abbreviate_Number(Interface.Queried_Price, Price_Query, sizeof(Price_Query));
+		snprintf(Machine_Text, sizeof(Machine_Text), "%s | %sLA", Interface.Item->Name, Price_Query);
+		SDL_Texture* Machine_Texture = Render_Text(F_Subtext, Machine_Text, Colors.Abyss_Black);
+		float Height = (float)TTF_GetFontHeight(Fonts.Faces[F_Subtext]) / Settings.Scalar;
+		float Root_X = 320 - (Machine_Texture->w / Settings.Scalar * 0.5f);
+		float Root_Width = Machine_Texture->w / Settings.Scalar;
+		Render_Box((Point){ Root_X - 4, Center_Y - (Height * 0.5f) - 4 }, Root_Width + 8, Height + 8, Colors.Light_Grey, Colors.Dark_Grey);
+		SDL_FRect Machine_Rectangle = { Core.Screenhalfsize.X - (Machine_Texture->w * 0.5f), ktn_fscale(Center_Y) - (Machine_Texture->h * 0.5f), Machine_Texture->w,
+			Machine_Texture->h };
+		Render_Texture(Machine_Texture, &Machine_Rectangle);
+		ktn_free_texture(Machine_Texture);
+		Interface.Looper.X = ktn_invalid;
+		Interface.Looper.Y = ktn_invalid;
+		for (int C1 = 0; C1 < ktn_subcategories; C1++) {
+			for (int C2 = 0; C2 < ktn_veclen(Metadata.Subcontents[C1]); C2++) {
+				if (ktn_stricmp(Interface.Item->Index, Metadata.Subcontents[C1][C2])) {
+					Interface.Looper.X = C1;
+					Interface.Looper.Y = C2;
+					break;
+				}
+			}
+			if (Interface.Looper.Y != ktn_invalid) {
 				break;
 			}
 		}
 		if (Interface.Looper.Y != ktn_invalid) {
-			break;
+			SDL_Texture* L_Texture = Render_Text(F_Subtext, "<-", Colors.Abyss_Black);
+			SDL_Texture* R_Texture = Render_Text(F_Subtext, "->", Colors.Abyss_Black);
+			float Width = L_Texture->w / Settings.Scalar;
+			SDL_FRect L_Bounds = { ktn_fscale(Root_X - Width - 28), ktn_fscale(Center_Y - (Height * 0.5f) - 8), ktn_fscale(Width + 16), ktn_fscale(Height + 16) };
+			SDL_FRect R_Bounds = { ktn_fscale(Root_X + Root_Width + 12), ktn_fscale(Center_Y - (Height * 0.5f) - 8), ktn_fscale(Width + 16), ktn_fscale(Height + 16) };
+			Render_Box((Point){ Root_X - Width - 24, Center_Y - (Height * 0.5f) - 4 }, Width + 8, Height + 8, Colors.Light_Grey, Colors.Dark_Grey);
+			Render_Box((Point){ Root_X + Root_Width + 16, Center_Y - (Height * 0.5f) - 4 }, Width + 8, Height + 8, Colors.Light_Grey, Colors.Dark_Grey);
+			if (Detect_Mouse_Collision(L_Bounds)) {
+				Interface.UI_Query = (UI_Link){ Loop_Back };
+			}
+			if (Detect_Mouse_Collision(R_Bounds)) {
+				Interface.UI_Query = (UI_Link){ Loop_Forward };
+			}
+			Render_Texture(L_Texture, &(SDL_FRect){ ktn_fscale(Root_X - Width - 20), ktn_fscale(Center_Y - (Height * 0.5f)), L_Texture->w, ktn_fscale(Height) });
+			Render_Texture(R_Texture, &(SDL_FRect){ ktn_fscale(Root_X + Root_Width + 20), ktn_fscale(Center_Y - (Height * 0.5f)), R_Texture->w, ktn_fscale(Height) });
+			ktn_free_texture(L_Texture);
+			ktn_free_texture(R_Texture);
 		}
-	}
-	if (Interface.Looper.Y != ktn_invalid) {
-		SDL_Texture* L_Texture = Render_Text(F_Subtext, "<-", Colors.Abyss_Black);
-		SDL_Texture* R_Texture = Render_Text(F_Subtext, "->", Colors.Abyss_Black);
-		float Width = L_Texture->w + Padding;
-		SDL_FRect L_Rect = {
-			Root_X - Width,
-			Y,
-			Width,
-			Height
-		};
-		SDL_FRect R_Rect = {
-			Root_X + Root_Width,
-			Y,
-			Width,
-			Height
-		};
-		if (Detect_Mouse_Collision(L_Rect)) {
-			Interface.UI_Query = (UI_Link){ Loop_Back };
-		}
-		if (Detect_Mouse_Collision(R_Rect)) {
-			Interface.UI_Query = (UI_Link){ Loop_Forward };
-		}
-		Set_Renderer_Color(Colors.Dark_Grey);
-		SDL_RenderFillRect(Core.Renderer, &L_Rect);
-		SDL_RenderFillRect(Core.Renderer, &R_Rect);
-		L_Rect = Inline_Rect(L_Rect, 4);
-		R_Rect = Inline_Rect(R_Rect, 4);
-		Set_Renderer_Color(Colors.Light_Grey);
-		SDL_RenderFillRect(Core.Renderer, &L_Rect);
-		SDL_RenderFillRect(Core.Renderer, &R_Rect);
-		Clear_Renderer();
-		Render_Texture(L_Texture, &L_Rect);
-		Render_Texture(R_Texture, &R_Rect);
-		ktn_free_texture(L_Texture);
-		ktn_free_texture(R_Texture);
+	} else if (Interface.Tool == T_Inspecting) {
+		SDL_Texture* Tip_Texture = Render_Text(F_Subtext, "mmb | drain tile", Colors.Abyss_Black);
+		float Root_X = 320 - (Tip_Texture->w / Settings.Scalar * 0.5f);
+		float Root_Width = Tip_Texture->w / Settings.Scalar;
+		Render_Box((Point){ Root_X - 4, Center_Y - (Height * 0.5f) - 4 }, Root_Width + 8, Height + 8, Colors.Light_Grey, Colors.Dark_Grey);
+		SDL_FRect Tip_Rect = { Core.Screenhalfsize.X - (Tip_Texture->w * 0.5f), ktn_fscale(Center_Y) - (Tip_Texture->h * 0.5f), Tip_Texture->w, Tip_Texture->h };
+		Render_Texture(Tip_Texture, &Tip_Rect);
+		ktn_free_texture(Tip_Texture);
 	}
 }
 
@@ -114,7 +96,7 @@ void Render_Tile_Prompts() {
 			if (!Machine) {
 				return;
 			}
-			if (!Machine->Quirks[Q_Interactable]) {
+			if (!Machine->Quirks[Q_Interactable] && Machine->Recipes < 2) {
 				return;
 			}
 			char Subcore[64];
@@ -123,15 +105,16 @@ void Render_Tile_Prompts() {
 			for (int C1 = 0; C1 < strlen(Sub2core); C1++) {
 				Sub2core[C1] = (char)(tolower(Sub2core[C1]));
 			}
-			snprintf(Subcore, sizeof(Subcore), "interact - (\"%s\")", Sub2core);
-			SDL_Texture* Carrier = Render_Text(F_Halftext, Subcore, Colors.Cherry_Blossom);
-			SDL_FRect Carrying_Rectangle = {
-				Core.Screenhalfsize.X - (Carrier->w * 0.5f), Core.Screenhalfsize.X, Carrier->w, Carrier->h
-			};
-			Render_Box((Point){ (Carrying_Rectangle.x / Settings.Scalar) - 4, (Carrying_Rectangle.y / Settings.Scalar) - 4 }, (Carrying_Rectangle.w /
-				Settings.Scalar) + 8, (Carrying_Rectangle.h / Settings.Scalar) + 8, Colors.Light_Grey, Colors.Dark_Grey);
-			Render_Texture(Carrier, &Carrying_Rectangle);
-			ktn_free_texture(Carrier);
+			snprintf(Subcore, sizeof(Subcore), "%s | interact", Sub2core);
+			float Center_Y = (Interface.Bar_Up) ? 265.0f : 300.0f;
+			float Height = (float)TTF_GetFontHeight(Fonts.Faces[F_Subtext]) / Settings.Scalar;
+			SDL_Texture* Tip_Texture = Render_Text(F_Subtext, Subcore, Colors.Abyss_Black);
+			float Root_X = 320 - (Tip_Texture->w / Settings.Scalar * 0.5f);
+			float Root_Width = Tip_Texture->w / Settings.Scalar;
+			Render_Box((Point){ Root_X - 4, Center_Y - (Height * 0.5f) - 4 }, Root_Width + 8, Height + 8, Colors.Light_Grey, Colors.Dark_Grey);
+			SDL_FRect Tip_Rect = { Core.Screenhalfsize.X - (Tip_Texture->w * 0.5f), ktn_fscale(Center_Y) - (Tip_Texture->h * 0.5f), Tip_Texture->w, Tip_Texture->h };
+			Render_Texture(Tip_Texture, &Tip_Rect);
+			ktn_free_texture(Tip_Texture);
 			return;
 		}
 	}
@@ -153,12 +136,10 @@ void Render_Interaction() {
 			if (!Machine) {
 				return;
 			}
-			if (!(*Machine).Quirks[Q_Interactable]) {
+			if (!Machine->Quirks[Q_Interactable] && Machine->Recipes < 2) {
 				return;
 			}
-			if (ktn_stricmp((*Machine).Index, "spawning_controller")) {
-				Interface.Prompt_Identifier = P_Spawning_Pool;
-			} else if (ktn_stricmp((*Machine).Index, "sub_dock")) {
+			if (ktn_stricmp((*Machine).Index, "sub_dock")) {
 				Interface.Prompt_Identifier = P_Dock;
 			} else if (ktn_stricmp((*Machine).Index, "hx")) {
 				Interface.Prompt_Identifier = P_Exchanger;
@@ -173,6 +154,8 @@ void Render_Interaction() {
 			} else if (ktn_stricmp((*Machine).Index, "power_cheat")) {
 				Interface.Prompt_Identifier = P_Power_Generator;
 				Apply_P_Cheat((Parameter){ .Pos = Pos }, (Parameter){ });
+			} else {
+				Interface.Prompt_Identifier = P_General;
 			}
 			Interface.Building = false;
 			Interface.Tile = Pos;

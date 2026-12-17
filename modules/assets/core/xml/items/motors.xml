@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Item>
+	<Name>motors</Name>
+	<Index>motors</Index>
+	<Path>core/images/items/motors</Path>
+	<Hazard>none</Hazard>
+	<Price>21</Price>
+	<Chem_Energy>0</Chem_Energy>
+	<Solid />
+	<Belt_Path>core/images/subitems/motors</Belt_Path>
+</Item>

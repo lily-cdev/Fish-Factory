@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Recipe>
+	<Index>k_msnow</Index>
+	<Type>both</Type>
+	<Shuffling_Barred />
+	<Time>5</Time>
+	<Power>300000</Power>
+	<Parent>kiln</Parent>
+	<Inputs>
+		<Input>
+			<Item>none</Item>
+			<Volume>0</Volume>
+		</Input>
+		<Input>
+			<Item>wet_marine_snow</Item>
+			<Volume>2.0</Volume>
+		</Input>
+	</Inputs>
+	<Outputs>
+		<Output>
+			<Item>marine_snow</Item>
+			<Volume>0.5</Volume>
+			<Temp>200</Temp>
+		</Output>
+		<Output>
+			<Item>none</Item>
+			<Volume>0</Volume>
+			<Temp>65</Temp>
+		</Output>
+	</Outputs>
+</Recipe>

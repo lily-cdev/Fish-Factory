@@ -5,7 +5,6 @@ enum Prompts {
 	P_Help,
 	P_Shop,
 	P_Daily_Report,
-	P_Spawning_Pool,
 	P_Dock,
 	P_Exchanger,
 	P_Money_Generator,
@@ -16,7 +15,8 @@ enum Prompts {
 	P_Genetics,
 	P_Perks,
 	P_Time,
-	P_Start
+	P_Start,
+	P_General
 };
 
 enum Effect {
@@ -115,7 +115,11 @@ enum Issues {
 	I_No_Type,
 	I_No_Float,
 	I_No_Item,
-	I_No_Parent
+	I_No_Parent,
+	I_Audio_Failed,
+	I_No_Solid_Type,
+	I_No_Machine,
+	I_Wrong_Has_Machines
 };
 
 enum Error {

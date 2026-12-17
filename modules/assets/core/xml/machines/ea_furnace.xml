@@ -19,6 +19,8 @@
 	<Anchor_X>28</Anchor_X>
 	<Anchor_Y>43</Anchor_Y>
 	<Rot_ID />
+	<Has_Recipes />
+	<Shorthand>arc_furnace</Shorthand>
 	<Fluid_Processor />
 	<Input_Ct>2</Input_Ct>
 	<Inputs>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="US-ASCII"?>
 <Machine>
 	<Name>reinforced pipe</Name>
-	<Desc>A Steel-shelled pipe bearing an internal lining of silicon carbide. It's resistant to pretty much everything, save for fluorine.</Desc>
+	<Desc>A steel-shelled pipe bearing an internal lining of silicon carbide. It's resistant to pretty much everything, save for fluorine.</Desc>
 	<Index>heavy_pipe</Index>
 	<Parent>heavy</Parent>
 	<Texture_Type>modular</Texture_Type>
@@ -16,4 +16,17 @@
 	<Height>1</Height>
 	<Power_Type>none</Power_Type>
 	<Mod_ID />
+	<Fluid_Processor />
+	<Input_Ct>0</Input_Ct>
+	<Output_Ct>0</Output_Ct>
+	<Neutral_Ct>1</Neutral_Ct>
+	<Neutrals>
+		<Neutral>
+			<X>0</X>
+			<Y>0</Y>
+			<Dir>any</Dir>
+			<Cap>5</Cap>
+			<Type>liquid</Type>
+		</Neutral>
+	</Neutrals>
 </Machine>

@@ -2,16 +2,10 @@
 <Item>
 	<Name>bricks</Name>
 	<Index>brick</Index>
-	<Path>core/images/items/bar_base</Path>
-	<Uniform />
-	<R1>186</R1>
-	<G1>141</G1>
-	<B1>118</B1>
-	<R2>200</R2>
-	<G2>158</G2>
-	<B2>137</B2>
+	<Path>core/images/items/brick</Path>
 	<Hazard>none</Hazard>
 	<Price>12</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/bricks</Belt_Path>
 </Item>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Recipe>
+	<Index>p_rbricks</Index>
+	<Type>both</Type>
+	<Shuffling_Barred />
+	<Time>1</Time>
+	<Power>15000</Power>
+	<Parent>press</Parent>
+	<Inputs>
+		<Input>
+			<Item>clay</Item>
+			<Volume>2.0</Volume>
+		</Input>
+	</Inputs>
+	<Outputs>
+		<Output>
+			<Item>raw_brick</Item>
+			<Volume>2.0</Volume>
+			<Temp>80</Temp>
+		</Output>
+	</Outputs>
+</Recipe>

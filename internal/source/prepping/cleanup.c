@@ -93,6 +93,7 @@ void Cleanup_Assets() {
 		ktn_free(Metadata.Machines[C1].Index);
 		ktn_free(Metadata.Machines[C1].Desc);
 		ktn_free(Metadata.Machines[C1].Path);
+		ktn_free(Metadata.Machines[C1].Terminal_Shorthand);
 		if (Metadata.Machines[C1].Has_Light) {
 			ktn_free(Metadata.Machines[C1].Light_Pos);
 			ktn_free(Metadata.Machines[C1].Light_Range);
@@ -113,12 +114,19 @@ void Cleanup_Assets() {
 			ktn_free(Metadata.Machines[C1].Emitter_Endscale);
 			ktn_free(Metadata.Machines[C1].Emitter_Fading);
 		}
+		if (Metadata.Machines[C1].Recipes >= 2) {
+			Clear_Texture2_Array(&Metadata.Machines[C1].Button_Textures);
+			Clear_Rect2_Array(&Metadata.Machines[C1].Button_Rects);
+			ktn_free(Metadata.Machines[C1].Button_Links);
+		}
 	}
 	for (int C1 = 0; C1 < Core.Items; C1++) {
 		ktn_free(Metadata.Items[C1].Name);
 		ktn_free(Metadata.Items[C1].Index);
 		ktn_free(Metadata.Items[C1].Path);
+		ktn_free(Metadata.Items[C1].Belt_Path);
 		ktn_free_texture(Metadata.Items[C1].Icon);
+		ktn_free_texture(Metadata.Items[C1].Belt_Icon);
 	}
 	for (int C1 = 0; C1 < Core.Recipes; C1++) {
 		ktn_free(Metadata.Recipes[C1].Index);
@@ -181,14 +189,14 @@ void Cleanup_Assets() {
 	Clear_Rect2_Array(&Rects.Categories);
 	Clear_Texture_Array(&Textures.Error_Exit);
 	ktn_free(Rects.Error_Exit.Data);
-	Clear_Texture2_Array(&Textures.MSP_Buttons);
-	Clear_Rect2_Array(&Rects.MSP_Buttons);
 	Clear_Texture2_Array(&Textures.SD_Buttons);
 	Clear_Rect2_Array(&Rects.SD_Buttons);
 	Clear_Texture2_Array(&Textures.HX_Buttons);
 	Clear_Rect2_Array(&Rects.HX_Buttons);
 	Clear_Texture2_Array(&Textures.MT_Buttons);
 	Clear_Rect2_Array(&Rects.MT_Buttons);
+	Clear_Texture2_Array(&Textures.Gen_Buttons);
+	Clear_Rect2_Array(&Rects.Gen_Buttons);
 	Clear_Texture2_Array(&Textures.Anti_Aliasing);
 	Clear_Rect2_Array(&Rects.Anti_Aliasing);
 	Clear_Texture2_Array(&Textures.V_Sync);
@@ -268,5 +276,10 @@ void Cleanup_Assets() {
 	ktn_free(Metadata.Recipes);
     ktn_free(Metadata.Fish);
     ktn_free(Metadata.Genes);
+	ktn_free(Temporary.Catalog_Heights);
+	for (int C1 = 0; C1 < Temporary.Chain_Max; C1++) {
+		ktn_free(Temporary.Chains[C1]);
+	}
+	ktn_free(Temporary.Chains);
 	Free_Text();
 }

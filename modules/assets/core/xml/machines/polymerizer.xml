@@ -16,6 +16,8 @@
 	<Anchor_X>21</Anchor_X>
 	<Anchor_Y>11</Anchor_Y>
 	<Rot_ID />
+	<Has_Recipes />
+	<Shorthand>polymerizer</Shorthand>
 	<Fluid_Processor />
 	<Input_Ct>1</Input_Ct>
 	<Inputs>

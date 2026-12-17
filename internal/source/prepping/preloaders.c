@@ -148,16 +148,30 @@ void Preload_Machines() {
 			SDL_Texture* Yield = New_Texture(120, 120);
 			SDL_SetTextureColorMod(Base, Metadata.Items[C1].Primary.r, Metadata.Items[C1].Primary.g, Metadata.Items[C1].Primary.b);
 			SDL_SetRenderTarget(Core.Renderer, Yield);
-			SDL_FRect Subcarrier = { 0, 0, 120, 120 };
-			SDL_RenderTexture(Core.Renderer, Base, &Subcarrier, NULL);
+			SDL_RenderTexture(Core.Renderer, Base, &(SDL_FRect){ 0, 0, 120, 120 }, NULL);
 			SDL_SetTextureColorMod(Base, Metadata.Items[C1].Secondary.r, Metadata.Items[C1].Secondary.g, Metadata.Items[C1].Secondary.b);
-			Subcarrier = (SDL_FRect){ 0, 120, 120, 120 };
-			SDL_RenderTexture(Core.Renderer, Base, &Subcarrier, NULL);
+			SDL_RenderTexture(Core.Renderer, Base, &(SDL_FRect){ 0, 120, 120, 120 }, NULL);
 			SDL_SetRenderTarget(Core.Renderer, NULL);
 			Metadata.Items[C1].Icon = Yield;
 			ktn_free_texture(Base);
 		} else {
 			Metadata.Items[C1].Icon = Preload_Texture(Metadata.Items[C1].Path);
+		}
+		if (Metadata.Items[C1].Solid) {
+			if (Metadata.Items[C1].Uniform) {
+				SDL_Texture* Base = Preload_Texture(Metadata.Items[C1].Belt_Path);
+				SDL_Texture* Yield = New_Texture(240, 240);
+				SDL_SetTextureColorMod(Base, Metadata.Items[C1].Primary.r, Metadata.Items[C1].Primary.g, Metadata.Items[C1].Primary.b);
+				SDL_SetRenderTarget(Core.Renderer, Yield);
+				SDL_RenderTexture(Core.Renderer, Base, &(SDL_FRect){ 0, 0, 240, 240 }, NULL);
+				SDL_SetTextureColorMod(Base, Metadata.Items[C1].Secondary.r, Metadata.Items[C1].Secondary.g, Metadata.Items[C1].Secondary.b);
+				SDL_RenderTexture(Core.Renderer, Base, &(SDL_FRect){ 0, 240, 240, 240 }, NULL);
+				SDL_SetRenderTarget(Core.Renderer, NULL);
+				Metadata.Items[C1].Belt_Icon = Yield;
+				ktn_free_texture(Base);
+			} else {
+				Metadata.Items[C1].Belt_Icon = Preload_Texture(Metadata.Items[C1].Belt_Path);
+			}
 		}
 	}
 ~start;
@@ -355,10 +369,10 @@ void Preload_Assets() {
 ~start;
 	ktn_free_texture(Carrying_Texture);
 	Preload_Text(&Textures.Logo, &Rects.Logo, "petroil", F_Logo, Colors.Abyss_Black, (Point){ 47, 44 });
-	Preload_Text(&Textures.CMD_Warning1, &Rects.CMD_Warning1, "time will not progress until the command platform is installed",
-		F_Text, Colors.Cherry_Blossom, (Point){ ktn_invalid, ktn_invalid });
-	Preload_Text(&Textures.CMD_Warning2, &Rects.CMD_Warning2, "install the command platform for complete tutorial access",
-		F_Halftext, Colors.Abyss_Black, (Point){ ktn_invalid, 120.0f });
+	Preload_Text(&Textures.CMD_Warning1, &Rects.CMD_Warning1, "time will not progress until the command platform is installed", F_Text, Colors.Cherry_Blossom,
+		(Point){ ktn_invalid, ktn_invalid });
+	Preload_Text(&Textures.CMD_Warning2, &Rects.CMD_Warning2, "install the command platform for complete tutorial access", F_Halftext, Colors.Abyss_Black, (Point){
+		ktn_invalid, 120.0f });
 	Preload_Text(&Textures.Price_Header, &Rects.Price_Header, "machine price:", F_Subtext, Colors.Abyss_Black, (Point){ 456, 10 });
 	Rects.Tunnel.Length = 2;
 	Rects.Tunnel.Data = calloc(2, sizeof(SDL_FRect));
@@ -650,7 +664,6 @@ void Preload_Assets() {
 		Carrier.Data[C1] = malloc(strlen(Metadata.Buttons[C1 + 27]) + 1);
 		strcpy(Carrier.Data[C1], Metadata.Buttons[C1 + 27]);
 	}
-	Preload_Terminal_Sidebar(&Carrier, &Textures.MSP_Buttons, &Rects.MSP_Buttons);
 	Free_String2(&Carrier);
 	Carrier.Length = 4;
 	Carrier.Data = malloc((Carrier.Length + 2) * sizeof(char*));
@@ -672,6 +685,35 @@ void Preload_Assets() {
 	Preload_Terminal_Sidebar(&Carrier, &Textures.HX_Buttons, &Rects.HX_Buttons);
 	Preload_Terminal_Sidebar(&Carrier, &Textures.MT_Buttons, &Rects.MT_Buttons);
 	Free_String2(&Carrier);
+	Carrier.Length = 2;
+	Carrier.Data = malloc(sizeof(char*) * Carrier.Length);
+	Carrier.Data[0] = malloc(strlen(Metadata.Buttons[35]) + 1);
+	char* Subcarrier = "set recipe";
+	Carrier.Data[1] = malloc(sizeof(Subcarrier));
+	strcpy(Carrier.Data[0], Metadata.Buttons[35]);
+	strcpy(Carrier.Data[1], Subcarrier);
+	Preload_Terminal_Sidebar(&Carrier, &Textures.Gen_Buttons, &Rects.Gen_Buttons);
+	Free_String2(&Carrier);
+	for (int C1 = 0; C1 < Core.Machines; C1++) {
+		if (Metadata.Machines[C1].Recipes < 2) {
+			continue;
+		}
+		Carrier.Length = Metadata.Machines[C1].Recipes;
+		Carrier.Data = malloc(sizeof(char*) * Carrier.Length);
+		Metadata.Machines[C1].Button_Links = malloc((Carrier.Length + ktn_perm_buttons) * sizeof(UI_Link));
+		int Index = 0;
+		for (int C2 = 0; C2 < Core.Recipes; C2++) {
+			if (!ktn_stricmp(Metadata.Recipes[C2].Machine->Index, Metadata.Machines[C1].Index)) {
+				continue;
+			}
+			Carrier.Data[Index] = malloc(strlen(Metadata.Recipes[C2].Name) + 1);
+			strcpy(Carrier.Data[Index], Metadata.Recipes[C2].Name);
+			Metadata.Machines[C1].Button_Links[Index] = (UI_Link){ .Carrier = Gen_Subset, .Param2.Pointer = &Metadata.Recipes[C2] };
+			Index++;
+		}
+		Preload_Terminal_Sidebar(&Carrier, &Metadata.Machines[C1].Button_Textures, &Metadata.Machines[C1].Button_Rects);
+		Free_String2(&Carrier);
+	}
 	Load_Button(F_Subtext, Metadata.Buttons[0], &Textures.Return, Rects.Return, Colors.Abyss_Black, Colors.Cherry_Blossom);
 	Load_Button(F_Large, Metadata.Buttons[1], &Textures.New_Game, Rects.New_Game, Colors.Abyss_Black, Colors.Cherry_Blossom);
 	Load_Button(F_Large, Metadata.Buttons[2], &Textures.Settings, Rects.Settings, Colors.Abyss_Black, Colors.Cherry_Blossom);
@@ -815,5 +857,22 @@ void Preload_Assets() {
 			(Rects.TBW_Rectangle.Data[C1].Data[1].w * 0.5f);
 	}
 	Load_Heavy("assets/core/images/other/submarine.bmp", &Textures.Submarine, &Rects.Submarine);
+	Temporary.Catalog_Heights = malloc(sizeof(int) * Core.Machines);
+	for (int C1 = 0; C1 < Core.Machines; C1++) {
+		Temporary.Catalog_Heights[C1] = 60;
+		for (int C2 = 0; C2 < Core.Recipes; C2++) {
+			if (!ktn_stricmp(Metadata.Machines[C1].Index, Metadata.Recipes[C2].Machine->Index)) {
+				continue;
+			}
+			Temporary.Catalog_Heights[C1] += 20;
+			if (Metadata.Recipes[C2].Machine->Input_Ct > 0) {
+				Temporary.Catalog_Heights[C1] += 20;
+			}
+			if (Metadata.Recipes[C2].Machine->Output_Ct > 0) {
+				Temporary.Catalog_Heights[C1] += 20;
+			}
+		}
+		Temporary.Catalog_Heights[C1] = ktn_max(Temporary.Catalog_Heights[C1] - 180, 0);
+	}
 }
 ~end;

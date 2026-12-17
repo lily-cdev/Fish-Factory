@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Recipe>
+	<Index>fm_iwire2</Index>
+	<Type>both</Type>
+	<Time>1</Time>
+	<Power>26000</Power>
+	<Parent>fluid_mixer</Parent>
+	<Inputs>
+		<Input>
+			<Item>wire</Item>
+			<Volume>2</Volume>
+		</Input>
+		<Input>
+			<Item>liquid_polyethylene</Item>
+			<Volume>0.5</Volume>
+		</Input>
+		<Input>
+			<Item>none</Item>
+			<Volume>0</Volume>
+		</Input>
+		<Input>
+			<Item>none</Item>
+			<Volume>0</Volume>
+		</Input>
+		<Input>
+			<Item>none</Item>
+			<Volume>0</Volume>
+		</Input>
+	</Inputs>
+	<Outputs>
+		<Output>
+			<Item>none</Item>
+			<Volume>0</Volume>
+			<Temp>65</Temp>
+		</Output>
+		<Output>
+			<Item>none</Item>
+			<Volume>0</Volume>
+			<Temp>65</Temp>
+		</Output>
+		<Output>
+			<Item>coated_wire</Item>
+			<Volume>2.5</Volume>
+			<Temp>150</Temp>
+		</Output>
+	</Outputs>
+</Recipe>

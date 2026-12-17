@@ -17,6 +17,7 @@
 			<Item>zirconium_scraps</Item>
 			<Volume>1.0</Volume>
 			<Temp>85</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>zirconium_rods</Item>

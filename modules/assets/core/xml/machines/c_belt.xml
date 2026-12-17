@@ -16,4 +16,17 @@
 	<Height>1</Height>
 	<Power_Type>none</Power_Type>
 	<Mod_ID />
+	<Fluid_Processor />
+	<Input_Ct>0</Input_Ct>
+	<Output_Ct>0</Output_Ct>
+	<Neutral_Ct>1</Neutral_Ct>
+	<Neutrals>
+		<Neutral>
+			<X>0</X>
+			<Y>0</Y>
+			<Dir>any</Dir>
+			<Cap>60</Cap>
+			<Type>solid</Type>
+		</Neutral>
+	</Neutrals>
 </Machine>

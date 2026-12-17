@@ -15,4 +15,17 @@
 	<Height>1</Height>
 	<Single_ID />
 	<Power_Type>none</Power_Type>
+	<Fluid_Processor />
+	<Input_Ct>0</Input_Ct>
+	<Output_Ct>1</Output_Ct>
+	<Outputs>
+		<Output>
+			<X>0</X>
+			<Y>0</Y>
+			<Dir>any</Dir>
+			<Cap>30</Cap>
+			<Type>any</Type>
+		</Output>
+	</Outputs>
+	<Neutral_Ct>0</Neutral_Ct>
 </Machine>

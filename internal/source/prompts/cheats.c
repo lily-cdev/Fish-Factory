@@ -23,13 +23,10 @@ void Render_F_Generator(Point Pos) {
 	char Subbuffer[256];
 	Item_Ptr Item = &Metadata.Items[(int)Data.Settings_Grid[pt(Pos)][3]];
 	Abbreviate_Number(Data.Settings_Grid[pt(Pos)][5], Subbuffer, sizeof(Subbuffer));
-	snprintf(Buffer, sizeof(Buffer), "Producing %s "ktn_unit"/s of %i °F ", Subbuffer, (int)Data.Settings_Grid[pt(Pos)][4]);
-	strcat(Buffer, Item->Name);
+	snprintf(Buffer, sizeof(Buffer), "Producing %s "ktn_unit"/s of %i degrees F %s", Subbuffer, (int)Data.Settings_Grid[pt(Pos)][4], Item->Name);
 	Process_Supply(&Supplies.Fluid_Production, Buffer, F_Halftext, Colors.Abyss_Black, (Point){ ktn_invalid, 200 });
-	Render_Button(&Textures.Confirmation.Data[0], &Rects.Confirmation.Data[0], (UI_Link){ Set_F_Cheat, .Param.Pos = Pos },
-		Colors.Cherry_Blossom);
-	Render_Button(&Textures.Confirmation.Data[1], &Rects.Confirmation.Data[1], (UI_Link){ Apply_F_Cheat, .Param.Pos = Pos },
-		Colors.Cherry_Blossom);
+	Render_Button(&Textures.Confirmation.Data[0], &Rects.Confirmation.Data[0], (UI_Link){ Set_F_Cheat, .Param.Pos = Pos }, Colors.Cherry_Blossom);
+	Render_Button(&Textures.Confirmation.Data[1], &Rects.Confirmation.Data[1], (UI_Link){ Apply_F_Cheat, .Param.Pos = Pos }, Colors.Cherry_Blossom);
 }
 
 void Render_P_Generator(Point Pos) {

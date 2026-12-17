@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="US-ASCII"?>
 <Item>
-	<Name>molten glass</Name>
+	<Name>liquid glass</Name>
 	<Index>liquid_glass</Index>
 	<Path>core/images/items/liquid_base</Path>
 	<Uniform />
@@ -13,5 +13,4 @@
 	<Hazard>none</Hazard>
 	<Price>5</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
 </Item>

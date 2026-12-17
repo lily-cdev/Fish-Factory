@@ -255,8 +255,7 @@ void HX_Diagnostics(Parameter Pos, Parameter Unused) {
 void MT_Diagnostics(Parameter Pos, Parameter Unused) {
 	Print_Input();
 	char Buffer[256];
-	Truncate((Data.Settings_Grid[pt(Pos.Pos)][3] * 1.5f) + 0.5f + ((bool)(Data.Settings_Grid[pt(Pos.Pos)][4]) ? 0.5f : 0), 0,
-		Buffer, sizeof(Buffer));
+	Truncate((Data.Settings_Grid[pt(Pos.Pos)][3] * 1.5f) + 0.5f + ((bool)(Data.Settings_Grid[pt(Pos.Pos)][4]) ? 0.5f : 0), 0, Buffer, sizeof(Buffer));
 	snprintf(Buffers.JSON[0], sizeof(Buffers.JSON[0]), "length\", \"%sm", Buffer);
 	for (int C1 = 0; C1 < 2; C1++) {
 		Abbreviate_Number(Data.Settings_Grid[pt(Pos.Pos)][C1 + 8], Buffer, sizeof(Buffer));
@@ -264,6 +263,42 @@ void MT_Diagnostics(Parameter Pos, Parameter Unused) {
 	}
 	strcpy(Buffers.JSON[3], ktn_null_string);
 	Print_JSON();
+}
+
+void Gen_Diagnostics(Parameter Pos, Parameter Unused) {
+	Print_Input();
+	strcpy(Buffers.JSON[0], "recipe\", \"");
+	Recipe* Ptr = NULL;
+	for (int C1 = 0; C1 < Core.Recipes; C1++) {
+		if (ktn_stricmp(Metadata.Recipes[C1].Index, Data.Processing_Grid[pt(Pos.Pos)])) {
+			Ptr = &Metadata.Recipes[C1];
+			break;
+		}
+	}
+	if (Ptr) {
+		strcat(Buffers.JSON[0], Ptr->Name);
+	} else {
+		strcat(Buffers.JSON[0], "none");
+	}
+	strcpy(Buffers.JSON[1], ktn_null_string);
+	Print_JSON();
+}
+
+void Gen_Set(Parameter Pos, Parameter Unused) {
+	Print_Input();
+	Print_Response("please select recipe");
+	Interface.Subprompt_Identifier = 0;
+}
+
+void Gen_Subset(Parameter Pos, Parameter Recipe_Ptr) {
+	Print_Input();
+	Recipe* Ptr = (Recipe*)Recipe_Ptr.Pointer;
+	char Carrier[64];
+	snprintf(Carrier, sizeof(Carrier), "machine set to produce %s", Ptr->Name);
+	Print_Response(Carrier);
+	strcpy(Data.Processing_Grid[pt(Pos.Pos)], Ptr->Index);
+	Data.Settings_Grid[pt(Pos.Pos)][S_Time] = 0;
+	Interface.Subprompt_Identifier = ktn_invalid;
 }
 
 void Sell(Point Pos, bool Terminal) {
@@ -286,7 +321,7 @@ void Sell(Point Pos, bool Terminal) {
 			}
 		}
 		if (Terminal) {
-			Print_Response("Items sold");
+			Print_Response("items sold");
 			Transition.Sub_Phase = 3;
 		}
 	} else if (Terminal) {
@@ -379,70 +414,6 @@ void SD_Free(Parameter Unused, Parameter Unused2) {
 	}
 }
 
-void MSP_TInfo(Parameter Pos, Parameter Unused) {
-	Print_Input();
-	char Subbuffer[64];
-	int ID = Data.Settings_Grid[pt(Pos.Pos)][5];
-	Abbreviate_Number(Fishlinks[ID].Size * 0.9f, Subbuffer, sizeof(Subbuffer));
-	snprintf(Buffers.JSON[0], sizeof(Buffers.JSON[0]), "volume\", \"%s "ktn_unit, Subbuffer);
-	Abbreviate_Number(Fishlinks[ID].Nutrition, Subbuffer, sizeof(Subbuffer));
-	snprintf(Buffers.JSON[1], sizeof(Buffers.JSON[1]), "food\", \"%suNI", Subbuffer);
-	strncpy(Buffers.JSON[2], ktn_null_string, sizeof(Buffers.JSON[2]));
-	Print_JSON();
-}
-
-void MSP_FInfo(Parameter Pos, Parameter Unused) {
-	Print_Input();
-	int ID = Data.Settings_Grid[pt(Pos.Pos)][5];
-	if (Fishlinks[ID].Fish_Ct > 0) {
-		char Buffer[64];
-		int Alive = 0;
-		int Injured = 0;
-		int Dead = 0;
-		int Max_Growth = 0;
-		for (int C1 = 0; C1 < Fishlinks[ID].Fish_Ct; C1++) {
-			if (Fishlinks[ID].Fish[C1].Damage >= ktn_health) {
-				Dead++;
-			} else if (Fishlinks[ID].Fish[C1].Damage > ktn_health * 0.5f) {
-				Injured++;
-			} else {
-				Alive++;
-			}
-			Max_Growth = ktn_max(Fishlinks[ID].Fish[C1].Growth, Max_Growth);
-		}
-		Get_Phase_Name(Buffer, sizeof(Buffer), Fishlinks[ID].Type, Max_Growth, Fishlinks[ID].Fish_Ct);
-		snprintf(Buffers.JSON[0], sizeof(Buffers.JSON[0]), "oldest_type\", \"%s %s", Fishlinks[ID].Type->Name, Buffer);
-		snprintf(Buffers.JSON[1], sizeof(Buffers.JSON[1]), "quantity_live\", \"%i", Alive);
-		snprintf(Buffers.JSON[2], sizeof(Buffers.JSON[2]), "quantity_hurt\", \"%i", Injured);
-		snprintf(Buffers.JSON[3], sizeof(Buffers.JSON[3]), "quantity_dead\", \"%i", Dead);
-		strncpy(Buffers.JSON[4], ktn_null_string, sizeof(Buffers.JSON[2]));
-		Print_JSON();
-	} else {
-		Print_Error(No_File);
-	}
-}
-
-void MSP_Fill(Parameter Pos, Parameter Unused) {
-	Print_Input();
-	int ID = Data.Settings_Grid[pt(Pos.Pos)][5];
-	Print_Response((Fishlinks[ID].Autofill) ? "autofill off" : "autofill on");
-	Fishlinks[ID].Autofill = !Fishlinks[ID].Autofill;
-}
-
-void MSP_Empty(Parameter Pos, Parameter Unused) {
-	Print_Input();
-	int ID = Data.Settings_Grid[pt(Pos.Pos)][5];
-	if (Fishlinks[ID].Fish_Ct > 0) {
-		char Buffer[64];
-		snprintf(Buffer, sizeof(Buffer), "released %i fish", Fishlinks[ID].Fish_Ct);
-		Print_Response(Buffer);
-		Fishlinks[ID].Fish_Ct = 0;
-		Data.Settings_Grid[pt(Pos.Pos)][7] = 0;
-	} else {
-		Print_Error(No_Fish);
-	}
-}
-
 #define In_Shop (Interface.Engagement == 0 && Interface.Prompt_Identifier == P_Shop)
 void Shop_Category(Parameter Category, Parameter Unused) {
 	if (Category.Integer >= 0 && Category.Integer < Core.Categories && In_Shop) {
@@ -490,6 +461,7 @@ void Shop_Subitem(Parameter Selection, Parameter Unused) {
 
 void Set_Catalog_Machine(Parameter Index, Parameter Unused) {
 	Interface.Subprompt_Identifier = Index.Integer - 3;
+	Temporary.Catalog_Scroll = 0;
 }
 
 void Buy_Perk(Parameter Perk, Parameter Unused) {

@@ -1,6 +1,3 @@
-//r_iron is 10
-//c_oil is 70
-
 #include <stdio.h>
 #include <stdlib.h>
 #define getbuf() do { fgets(Buffer, sizeof(Buffer), stdin); } while (0)

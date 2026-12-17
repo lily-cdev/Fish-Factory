@@ -32,6 +32,7 @@
 			<Item>wet_waste</Item>
 			<Volume>2</Volume>
 			<Temp>130</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>none</Item>

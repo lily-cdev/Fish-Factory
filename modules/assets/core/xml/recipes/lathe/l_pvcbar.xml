@@ -17,6 +17,7 @@
 			<Item>pvc</Item>
 			<Volume>1.0</Volume>
 			<Temp>110</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>pvc_rods</Item>

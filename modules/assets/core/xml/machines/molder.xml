@@ -14,8 +14,10 @@
 	<Fee>1</Fee>
 	<Width>2</Width>
 	<Height>1</Height>
-	<Rot_ID />
 	<Power_Type>none</Power_Type>
+	<Rot_ID />
+	<Has_Recipes />
+	<Shorthand>molder</Shorthand>
 	<Fluid_Processor />
 	<Input_Ct>1</Input_Ct>
 	<Inputs>

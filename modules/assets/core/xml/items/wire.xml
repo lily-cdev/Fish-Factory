@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Item>
+	<Name>wire</Name>
+	<Index>wire</Index>
+	<Path>core/images/items/wire</Path>
+	<Hazard>none</Hazard>
+	<Price>26</Price>
+	<Chem_Energy>0</Chem_Energy>
+	<Solid />
+	<Belt_Path>core/images/subitems/wire</Belt_Path>
+</Item>

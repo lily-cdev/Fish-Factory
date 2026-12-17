@@ -84,8 +84,7 @@ void Process_Inputs() {
 						break;
 					}
 				} else {
-					if (Application_Event.key.key == Keybinds.Keybind_List[13] || Application_Event.key.key ==
-						Keybinds.Keybind_List[10]) {
+					if (Application_Event.key.key == Keybinds.Keybind_List[13] || Application_Event.key.key == Keybinds.Keybind_List[10]) {
 						Close_Prompt();
 						Interface.Terminal_Length = 0;
 					}
@@ -115,33 +114,43 @@ void Process_Inputs() {
 			break;
 		case SDL_EVENT_MOUSE_WHEEL:
 			if (Interface.UI_Tab == 0) {
-				if (Application_Event.wheel.y > 0) {
-					Core.Tile_Size = ktn_min(Core.Tile_Size + 5, 40);
-				} else if (Application_Event.wheel.y < 0) {
-					Core.Tile_Size = ktn_max(Core.Tile_Size - 5, 10);
+				if (Interface.Prompt_Identifier == P_None) {
+					if (Application_Event.wheel.y > 0) {
+						Core.Tile_Size = ktn_min(Core.Tile_Size + 5, 40);
+					} else if (Application_Event.wheel.y < 0) {
+						Core.Tile_Size = ktn_max(Core.Tile_Size - 5, 10);
+					}
+					Core.Ratio = Core.Tile_Size / 40.0f;
+					Core.Buffer_Size = Core.Ratio * 360;
+					Load_Rects();
+					Rects.Node = Rects.Tile_1x1;
+					for (int C1 = 0; C1 < Core.Machines; C1++) {
+						Metadata.Machines[C1].Rect = (SDL_FRect){
+							0.0f,
+							0.0f,
+							ktn_fscale(Core.Tile_Size * Metadata.Machines[C1].Size.X),
+							ktn_fscale(Core.Tile_Size * Metadata.Machines[C1].Size.Y)
+						};
+					}
+					Temporary.Pixels = ktn_fscale(ktn_grid_size * Core.Tile_Size) * 0.5f;
+					Rects.Tunnel.Data[0].w = ktn_fscale(Core.Ratio * 240.0f);
+					Rects.Tunnel.Data[0].h = ktn_fscale(Core.Ratio * 90.0f);
+					Rects.Tunnel.Data[1].w = ktn_fscale(Core.Ratio * 90.0f);
+					Rects.Tunnel.Data[1].h = ktn_fscale(Core.Ratio * 240.0f);
+					Cache.Wire_Box = (SDL_FRect) { 0, 0, ktn_fscale((Core.Tile_Size * 0.5f) * ktn_grid_size), ktn_fscale((Core.Tile_Size * 0.5f) * ktn_grid_size) };
+					Interface.Map_X = (Core.Tile_Size * ktn_grid_size) - 640 + Core.Buffer_Size;
+					Interface.Map_Y = (Core.Tile_Size * ktn_grid_size) - 360 + Core.Buffer_Size;
+					Core.Camera.X = fminf(fmax(Core.Camera.X, -Core.Buffer_Size), Interface.Map_X);
+					Core.Camera.Y = fminf(fmax(Core.Camera.Y, -Core.Buffer_Size), Interface.Map_Y);
+				} else if (Interface.Prompt_Identifier == P_Catalog) {
+					if (Application_Event.wheel.y > 0) {
+						Temporary.Catalog_Scroll = ktn_min(ktn_max(Temporary.Catalog_Scroll - (Settings.Scalar * 32), 0), Temporary.Catalog_Heights[
+							Interface.Subprompt_Identifier]);
+					} else if (Application_Event.wheel.y < 0) {
+						Temporary.Catalog_Scroll = ktn_min(ktn_max((Settings.Scalar * 32) + Temporary.Catalog_Scroll, 0), Temporary.Catalog_Heights[
+							Interface.Subprompt_Identifier]);
+					}
 				}
-				Core.Ratio = Core.Tile_Size / 40.0f;
-				Core.Buffer_Size = Core.Ratio * 360;
-				Load_Rects();
-				Rects.Node = Rects.Tile_1x1;
-				for (int C1 = 0; C1 < Core.Machines; C1++) {
-					Metadata.Machines[C1].Rect = (SDL_FRect){
-						0.0f,
-						0.0f,
-						ktn_fscale(Core.Tile_Size * Metadata.Machines[C1].Size.X),
-						ktn_fscale(Core.Tile_Size * Metadata.Machines[C1].Size.Y)
-					};
-				}
-				Temporary.Pixels = ktn_fscale(ktn_grid_size * Core.Tile_Size) * 0.5f;
-				Rects.Tunnel.Data[0].w = ktn_fscale(Core.Ratio * 240.0f);
-				Rects.Tunnel.Data[0].h = ktn_fscale(Core.Ratio * 90.0f);
-				Rects.Tunnel.Data[1].w = ktn_fscale(Core.Ratio * 90.0f);
-				Rects.Tunnel.Data[1].h = ktn_fscale(Core.Ratio * 240.0f);
-				Cache.Wire_Box = (SDL_FRect) { 0, 0, ktn_fscale((Core.Tile_Size * 0.5f) * ktn_grid_size), ktn_fscale((Core.Tile_Size * 0.5f) * ktn_grid_size) };
-				Interface.Map_X = (Core.Tile_Size * ktn_grid_size) - 640 + Core.Buffer_Size;
-				Interface.Map_Y = (Core.Tile_Size * ktn_grid_size) - 360 + Core.Buffer_Size;
-				Core.Camera.X = fminf(fmax(Core.Camera.X, -Core.Buffer_Size), Interface.Map_X);
-				Core.Camera.Y = fminf(fmax(Core.Camera.Y, -Core.Buffer_Size), Interface.Map_Y);
 			} else if (Interface.UI_Tab == 4 || Interface.UI_Tab == 5) {
 				int Log = Changelog;
 				if (Interface.UI_Tab == 5) {
@@ -153,8 +162,7 @@ void Process_Inputs() {
 					}
 				} else if (Application_Event.wheel.y < 0) {
 					if (Interface.Log_Offset < Interface.Log_Heights[Log]) {
-						Interface.Log_Offset = fminf(Interface.Log_Offset + (Settings.Scalar * 32),
-							Interface.Log_Heights[Log]);
+						Interface.Log_Offset = fminf(Interface.Log_Offset + (Settings.Scalar * 32), Interface.Log_Heights[Log]);
 					}
 				}
 				Temporary.Scroll_Percent = (float)((Interface.Log_Offset / Interface.Log_Heights[Log]) * 100);
@@ -166,20 +174,6 @@ void Process_Inputs() {
 					Interface.Building = false;
 				} else if (Interface.Engagement > 0) {
 					switch (Interface.Prompt_Identifier) {
-					case P_Spawning_Pool:
-						Print_Input();
-						int ID = Data.Settings_Grid[pt(Pos)][5];
-						if (Fishlinks[ID].Fish_Ct > 0) {
-							Print_Error(Fish_Present);
-							Interface.Slider_Positions[1] = Fishlinks[ID].Type->Identifier;
-						} else {
-							Fishlinks[ID].Type = Get_Fish(Interface.Slider_Positions[1]);
-							char Buffer[64];
-							snprintf(Buffer, sizeof(Buffer), "set fish type to %s", Interface.Slider_Texts[1][Interface.Slider_Positions[
-								1]]);
-							Print_Response(Buffer);
-						}
-						break;
 					case P_Exchanger:
 						Print_Input();
 						if (Interface.Engagement == 2) {
@@ -206,63 +200,85 @@ void Process_Inputs() {
 			}			
 			break;
 		case SDL_EVENT_MOUSE_BUTTON_DOWN:
-			if (!Interface.Locked) {
-				if (Application_Event.button.button == SDL_BUTTON_LEFT) {
-					//forward essentials
-					if (Interface.Engagement == 0) {
-						if (Interface.UI_Query.Carrier) {
-							Interface.UI_Query.Carrier(Interface.UI_Query.Param, Interface.UI_Query.Param2);
-							Play_Sound(Click, false);
-						} else {
-							if (!Interface.Bar_Up && Interface.UI_Tab == 0 && Interface.Prompt_Identifier == P_None) {
-								if (Interface.Tool == T_Building) {
-									Interface.Building = true;
-								} else if (Interface.Tool == T_Deleting) {
-									Destroy_Grid();
-									Update_Grid();
-								} else if (Interface.Tool == T_Wiring) {
-									Place_Wire();
-								} else if (Interface.Tool == T_Plumbing) {
-									Place_Pipe();
-									Update_Grid();
-								}
-							}
-						}
-						if (Interface.UI_Tab == 0) {
-							Process_Tutorial(ktn_invalid);
-						}
+			if (Interface.Locked) {
+				break;
+			}
+			switch (Application_Event.button.button) {
+			case SDL_BUTTON_LEFT:
+				//forward essentials
+				if (Interface.Engagement == 0) {
+					if (Interface.UI_Query.Carrier) {
+						Interface.UI_Query.Carrier(Interface.UI_Query.Param, Interface.UI_Query.Param2);
+						Play_Sound(Click, false);
 					} else {
-						Interface.Engagement = 0;
-					}		
-				} else if (Application_Event.button.button == SDL_BUTTON_RIGHT) {
-					if (Interface.Prompt_Identifier == P_None && Interface.Tool == T_Building) {
-						Point Coordinates = { ktn_invalid, ktn_invalid };
-						for (int Column = 0; Column < ktn_grid_size; Column++) {
-							Rects.Tile_1x1.x = ktn_fscale((Column * Core.Tile_Size) - Core.Camera.X);
-							for (int Row = 0; Row < ktn_grid_size; Row++) {
-								Rects.Tile_1x1.y = ktn_fscale((Row * Core.Tile_Size) - Core.Camera.Y);
-								if (Detect_Mouse_Collision(Rects.Tile_1x1)) {
-									if (!ktn_stricmp(Data.Visual_Grid[Column][Row], ktn_strzero)) {
-										if (ktn_stricmp(Data.Visual_Grid[Column][Row], ktn_strnull)) {
-											Coordinates = (Point){
-												(int)(Data.Settings_Grid[Column][Row][S_ParentX]),
-												(int)(Data.Settings_Grid[Column][Row][S_ParentY])
-											};
-										} else {
-											Coordinates = (Point){ Column, Row };
-										}
-									}
-								}
+						if (!Interface.Bar_Up && Interface.UI_Tab == 0 && Interface.Prompt_Identifier == P_None) {
+							if (Interface.Tool == T_Building) {
+								Interface.Building = true;
+							} else if (Interface.Tool == T_Deleting) {
+								Destroy_Grid();
+								Update_Grid();
+							} else if (Interface.Tool == T_Wiring) {
+								Place_Wire();
+							} else if (Interface.Tool == T_Plumbing) {
+								Place_Pipe();
+								Update_Grid();
 							}
 						}
-						if (Coordinates.X != ktn_invalid) {
-							Interface.Item = Visual_To_Machine(Data.Visual_Grid[pt(Coordinates)]);
-							Cache_Price();
-							Cache_Blueprint();
-							Interface.Building = false;
+					}
+					if (Interface.UI_Tab == 0) {
+						Process_Tutorial(ktn_invalid);
+					}
+				} else {
+					Interface.Engagement = 0;
+				}
+				break;
+			case SDL_BUTTON_MIDDLE:
+				if (Interface.Prompt_Identifier != P_None || Interface.Tool != T_Inspecting) {
+					break;
+				}
+				Point Subpos;
+				for (Subpos.X = 0; Subpos.X < ktn_grid_size; Subpos.X++) {
+					Rects.Tile_1x1.x = ktn_fscale((Subpos.X * Core.Tile_Size) - Core.Camera.X);
+					for (Subpos.Y = 0; Subpos.Y < ktn_grid_size; Subpos.Y++) {
+						Rects.Tile_1x1.y = ktn_fscale((Subpos.Y * Core.Tile_Size) - Core.Camera.Y);
+						if (Detect_Mouse_Collision(Rects.Tile_1x1)) {
+							Data.Data_Grid[pt(Subpos)][Stored_Fluids] = 0;
+							strcpy(Data.Items_Grid[pt(Subpos)], Metadata.Null_Item.Index);
+							break;
 						}
 					}
 				}
+				break;
+			case SDL_BUTTON_RIGHT:
+				if (Interface.Prompt_Identifier != P_None || Interface.Tool != T_Building) {
+					break;
+				}
+				Point Coordinates = { ktn_invalid, ktn_invalid };
+				for (int Column = 0; Column < ktn_grid_size; Column++) {
+					Rects.Tile_1x1.x = ktn_fscale((Column * Core.Tile_Size) - Core.Camera.X);
+					for (int Row = 0; Row < ktn_grid_size; Row++) {
+						Rects.Tile_1x1.y = ktn_fscale((Row * Core.Tile_Size) - Core.Camera.Y);
+						if (Detect_Mouse_Collision(Rects.Tile_1x1)) {
+							if (!ktn_stricmp(Data.Visual_Grid[Column][Row], ktn_strzero)) {
+								if (ktn_stricmp(Data.Visual_Grid[Column][Row], ktn_strnull)) {
+									Coordinates = (Point){
+										(int)(Data.Settings_Grid[Column][Row][S_ParentX]),
+										(int)(Data.Settings_Grid[Column][Row][S_ParentY])
+									};
+								} else {
+									Coordinates = (Point){ Column, Row };
+								}
+							}
+						}
+					}
+				}
+				if (Coordinates.X != ktn_invalid) {
+					Interface.Item = Visual_To_Machine(Data.Visual_Grid[pt(Coordinates)]);
+					Cache_Price();
+					Cache_Blueprint();
+					Interface.Building = false;
+				}
+				break;
 			}
 			break;
 		case SDL_EVENT_QUIT:

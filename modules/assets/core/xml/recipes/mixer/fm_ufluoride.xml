@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="US-ASCII"?>
 <Recipe>
+	<Name>uranyl fluoride</Name>
 	<Index>fm_ufluoride</Index>
 	<Type>both</Type>
 	<Time>1</Time>
@@ -32,6 +33,7 @@
 			<Item>hydrogen_fluoride</Item>
 			<Volume>0.5</Volume>
 			<Temp>140</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>none</Item>

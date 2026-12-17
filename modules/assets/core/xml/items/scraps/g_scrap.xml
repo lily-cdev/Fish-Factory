@@ -2,16 +2,10 @@
 <Item>
 	<Name>glass scraps</Name>
 	<Index>glass_scrap</Index>
-	<Path>core/images/items/scrap_base</Path>
-	<Uniform />
-	<R1>169</R1>
-	<G1>200</G1>
-	<B1>204</B1>
-	<R2>208</R2>
-	<G2>223</G2>
-	<B2>228</B2>
+	<Path>core/images/items/g_scraps</Path>
 	<Hazard>none</Hazard>
 	<Price>0</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/g_scraps</Belt_Path>
 </Item>

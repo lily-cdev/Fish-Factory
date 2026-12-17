@@ -17,6 +17,7 @@
 			<Item>tachylite_scrap</Item>
 			<Volume>1.0</Volume>
 			<Temp>85</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>tachylite_rods</Item>

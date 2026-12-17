@@ -20,9 +20,8 @@ void Preload_Terminal_Sidebar(const String2* Texts, Texture2_Array* Yield, Rect2
 		Rectangles->Data[C1].Length = 2;
 		Rectangles->Data[C1].Data = calloc(2, sizeof(SDL_FRect));
 		Rectangles->Data[C1].Data[0].x = ktn_invalid;
-		Rectangles->Data[C1].Data[0].y = ktn_fscale((C1 * 30.0f) + 50.0f);
-		Load_Button(F_Text, Carrier.Data[C1], &Yield->Data[C1], Rectangles->Data[C1],
-			Colors.Cherry_Blossom, Colors.Pure_White);
+		Rectangles->Data[C1].Data[0].y = ktn_fscale((C1 * 15.0f) + 50.0f);
+		Load_Button(F_Microtext, Carrier.Data[C1], &Yield->Data[C1], Rectangles->Data[C1], Colors.Cherry_Blossom, Colors.Pure_White);
 		for (int C2 = 0; C2 < 2; C2++) {
 			Rectangles->Data[C1].Data[C2].x += ktn_fscale(210.0f);
 		}

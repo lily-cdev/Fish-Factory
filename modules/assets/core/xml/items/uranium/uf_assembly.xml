@@ -6,5 +6,6 @@
 	<Hazard>low</Hazard>
 	<Price>1596</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/uf_assembly</Belt_Path>
 </Item>

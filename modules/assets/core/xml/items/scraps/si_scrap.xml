@@ -2,16 +2,10 @@
 <Item>
 	<Name>silicon scraps</Name>
 	<Index>silicon_scrap</Index>
-	<Path>core/images/items/scrap_base</Path>
-	<Uniform />
-	<R1>17</R1>
-	<G1>23</G1>
-	<B1>94</B1>
-	<R2>128</R2>
-	<G2>130</G2>
-	<B2>133</B2>
+	<Path>core/images/items/si_scrap</Path>
 	<Hazard>none</Hazard>
 	<Price>0</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/si_scrap</Belt_Path>
 </Item>

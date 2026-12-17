@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="US-ASCII"?>
 <Recipe>
-	<Index>cnc_gudpellets</Index>
+	<Index>cnc_motors</Index>
 	<Type>both</Type>
-	<Time>10</Time>
-	<Power>40000</Power>
+	<Time>5</Time>
+	<Power>20000</Power>
 	<Parent>signal_tower</Parent>
 	<Inputs>
 		<Input>
-			<Item>uranium_dioxide</Item>
-			<Volume>2.0</Volume>
+			<Item>stators</Item>
+			<Volume>4</Volume>
 		</Input>
 		<Input>
-			<Item>none</Item>
-			<Volume>0</Volume>
+			<Item>rotors</Item>
+			<Volume>3.8</Volume>
 		</Input>
 		<Input>
-			<Item>none</Item>
-			<Volume>0</Volume>
+			<Item>rivets</Item>
+			<Volume>0.2</Volume>
 		</Input>
 		<Input>
 			<Item>none</Item>
@@ -33,13 +33,13 @@
 	</Inputs>
 	<Outputs>
 		<Output>
-			<Item>raw_uo2_pellets</Item>
-			<Volume>2.0</Volume>
-			<Temp>105</Temp>
+			<Item>motors</Item>
+			<Volume>8</Volume>
+			<Temp>95</Temp>
 		</Output>
 		<Output>
 			<Item>none</Item>
-			<Volume>0</Volume>
+			<Volume>0.0</Volume>
 			<Temp>65</Temp>
 		</Output>
 	</Outputs>

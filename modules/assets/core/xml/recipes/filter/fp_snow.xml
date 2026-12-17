@@ -17,6 +17,7 @@
 			<Item>wet_marine_snow</Item>
 			<Volume>1</Volume>
 			<Temp>65</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>none</Item>

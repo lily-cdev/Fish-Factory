@@ -60,7 +60,6 @@ add_executable(petroil
 	internal/source/grid/updates.c
 	internal/source/grid/machines.c
 	internal/source/grid/movement.c
-	internal/source/placing/cultivators.c
 	internal/source/placing/generators.c
 	internal/source/placing/other.c
 	internal/source/placing/transporters.c
@@ -95,8 +94,8 @@ add_executable(petroil
 	internal/source/cycling/other.c
 	internal/source/cycling/transporters.c
 	internal/source/items/tools.c
-	internal/source/items/fish.c
 	internal/source/items/recipes.c
+	internal/source/items/rendering.c
 	internal/precompiled/images.c
 	external/miniaudio/miniaudio.c
 )

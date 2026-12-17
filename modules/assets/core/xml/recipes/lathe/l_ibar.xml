@@ -17,6 +17,7 @@
 			<Item>iron_scrap</Item>
 			<Volume>1.0</Volume>
 			<Temp>75</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>iron_rod</Item>

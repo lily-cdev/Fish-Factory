@@ -6,5 +6,6 @@
 	<Hazard>mid</Hazard>
 	<Price>0</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/s_waste</Belt_Path>
 </Item>

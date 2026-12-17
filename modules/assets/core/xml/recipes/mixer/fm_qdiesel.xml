@@ -37,6 +37,7 @@
 			<Item>hydrogen_sulfide</Item>
 			<Volume>0.1</Volume>
 			<Temp>250</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>none</Item>

@@ -2,16 +2,13 @@
 <Item>
 	<Name>zirconium scraps</Name>
 	<Index>zirconium_scraps</Index>
-	<Path>core/images/items/scrap_base</Path>
-	<Uniform />
-	<R1>184</R1>
-	<G1>187</G1>
-	<B1>192</B1>
+	<Path>core/images/items/z_scrap</Path>
 	<R2>227</R2>
 	<G2>228</G2>
 	<B2>230</B2>
 	<Hazard>none</Hazard>
 	<Price>0</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/z_scrap</Belt_Path>
 </Item>

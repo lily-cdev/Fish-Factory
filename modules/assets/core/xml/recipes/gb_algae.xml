@@ -16,6 +16,7 @@
 			<Item>algae</Item>
 			<Volume>0.6</Volume>
 			<Temp>68</Temp>
+			<Byproduct />
 		</Output>
 	</Outputs>
 </Recipe>

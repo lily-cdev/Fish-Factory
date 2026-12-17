@@ -16,7 +16,7 @@
 	<Height>2</Height>
 	<Power_Type>any</Power_Type>
 	<Power_Capacity>250000000</Power_Capacity>
-	<Anchor_X>40</Anchor_X>
-	<Anchor_Y>47</Anchor_Y>
+	<Anchor_X>36</Anchor_X>
+	<Anchor_Y>44</Anchor_Y>
 	<Rot_ID />
 </Machine>

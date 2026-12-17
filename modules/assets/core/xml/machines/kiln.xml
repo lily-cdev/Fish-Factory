@@ -15,10 +15,12 @@
 	<Width>2</Width>
 	<Height>2</Height>
 	<Power_Type>in</Power_Type>
-	<Power_Capacity>370000</Power_Capacity>
+	<Power_Capacity>410000</Power_Capacity>
 	<Anchor_X>56</Anchor_X>
 	<Anchor_Y>40</Anchor_Y>
 	<Rot_ID />
+	<Has_Recipes />
+	<Shorthand>kiln</Shorthand>
 	<Fluid_Processor />
 	<Input_Ct>2</Input_Ct>
 	<Inputs>

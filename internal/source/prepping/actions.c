@@ -10,6 +10,12 @@ void Load_Save(Parameter Slot, Parameter Unused) {
 	}
 	Start_Transition(0);
 	Wipe_Grid();
+	Point Pos;
+	for (Pos.X = 0; Pos.X < ktn_grid_size; Pos.X++) {
+		for (Pos.Y = 0; Pos.Y < ktn_grid_size; Pos.Y++) {
+			Place_Temporaries(Pos);
+		}
+	}
 	Cache_Price();
 	Cache_Blueprint();
 	Data.Help_Clicked = true;
@@ -49,6 +55,7 @@ void Click_Sidebar(Parameter Bar, Parameter Unused) {
 		}
 		break;
 	case 2:
+		Temporary.Catalog_Scroll = 0;
 		Interface.Prompt_Identifier = P_Catalog;
 		break;
 	case 3:

@@ -2,16 +2,10 @@
 <Item>
 	<Name>tachylite scraps</Name>
 	<Index>tachylite_scrap</Index>
-	<Path>core/images/items/scrap_base</Path>
-	<Uniform />
-	<R1>43</R1>
-	<G1>53</G1>
-	<B1>65</B1>
-	<R2>58</R2>
-	<G2>72</G2>
-	<B2>85</B2>
+	<Path>core/images/items/t_scraps</Path>
 	<Hazard>none</Hazard>
 	<Price>0</Price>
 	<Chem_Energy>0</Chem_Energy>
-	<Nutrition>0</Nutrition>
+	<Solid />
+	<Belt_Path>core/images/subitems/t_scraps</Belt_Path>
 </Item>

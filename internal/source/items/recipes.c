@@ -13,14 +13,6 @@ Point Get_Transformed(Node_Data Node, Point Pos) {
 	return Yield;
 }
 
-void Process_I_Recipe() {
-//do
-}
-
-void Extend_I_Recipe() {
-	//do
-}
-
 bool Process_O_Recipe(Recipe Chosen, Point Pos, Point* Outputs) {
 	int Output_Ct = Chosen.Machine->Output_Ct;
 	Outputs = malloc(sizeof(Point) * Output_Ct);

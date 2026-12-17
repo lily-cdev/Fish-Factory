@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="US-ASCII"?>
 <Recipe>
-	<Index>l_irod</Index>
+	<Index>l_srod</Index>
 	<Type>both</Type>
 	<Shuffling_Barred />
 	<Time>1</Time>
@@ -17,6 +17,7 @@
 			<Item>steel_scrap</Item>
 			<Volume>1.0</Volume>
 			<Temp>90</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>slugs</Item>

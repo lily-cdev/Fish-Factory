@@ -5,14 +5,26 @@
 #define ktn_null_recipe (Recipe){ .ID = ktn_terminator }
 
 typedef struct {
-	int Length;
-	char** Data;
-} String2;
-
-typedef struct {
 	int X;
 	int Y;
 } Point;
+
+typedef union {
+	void* Pointer;
+	int Integer;
+	Point Pos;
+} Parameter;
+
+typedef struct {
+	void (*Carrier)(Parameter Param, Parameter Param2);
+	Parameter Param;
+	Parameter Param2;
+} UI_Link;
+
+typedef struct {
+	int Length;
+	char** Data;
+} String2;
 
 typedef struct {
 	int Length;
@@ -173,6 +185,10 @@ typedef struct {
 	Node_Data* Neutrals;
 	bool Heating;
 	bool Irradiating;
+	bool Has_Recipes;
+	int Recipes;
+	char Terminal_Name[64];
+	char* Terminal_Shorthand;
 	bool Command;
 	bool Has_Audio;
 	char Audio_Path[128];
@@ -192,6 +208,9 @@ typedef struct {
 	float* Emitter_Endscale;
 	bool* Emitter_Fading;
 	SDL_Texture** Emitter_Texture;
+	Texture2_Array Button_Textures;
+	Rect2_Array Button_Rects;
+	UI_Link* Button_Links;
 } Machine_Data;
 
 typedef Machine_Data* Machine_Ptr;
@@ -208,7 +227,9 @@ typedef struct {
 	enum Value Worth;
 	int Price;
 	int Chem_Energy;
-	float Nutrition;
+	bool Solid;
+	char* Belt_Path;
+	SDL_Texture* Belt_Icon;
 } Item_Data;
 
 typedef Item_Data* Item_Ptr;
@@ -242,6 +263,7 @@ typedef Gene_Data* Gene_Ptr;
 typedef struct {
 	int Type;
 	char* Index;
+	char Name[64];
 	bool Shuffling_Barred;
 	bool Voiding_Excess;
 	bool Has_Cost;
@@ -253,17 +275,6 @@ typedef struct {
 	float Input_Counts[16];
 	Item_Ptr Output_Items[16];
 	float Output_Temps[16];
+	bool Output_Importances[16];
 	float Output_Counts[16];
 } Recipe;
-
-typedef union {
-	void* Pointer;
-	int Integer;
-	Point Pos;
-} Parameter;
-
-typedef struct {
-	void (*Carrier)(Parameter Param, Parameter Param2);
-	Parameter Param;
-	Parameter Param2;
-} UI_Link;

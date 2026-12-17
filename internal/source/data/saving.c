@@ -26,35 +26,14 @@ bool Save_Data(int Slot) {
 	fputc((uint8_t)Data.Version, File);
 	fputc((uint8_t)Data.Day, File);
 	fputc((uint8_t)Data.CMD_Placed, File);
-	fwrite(&(uint16_t){ Data.Time }, sizeof(uint16_t), 1, File);
-	fwrite(&(int64_t){ Data.Funds }, sizeof(uint64_t), 1, File);
+	fwrite(&Data.Time, sizeof(uint16_t), 1, File);
+	fwrite(&Data.Funds, sizeof(uint64_t), 1, File);
 	fwrite(Data.Visual_Grid, sizeof(Data.Visual_Grid), 1, File);
-	fwrite(Data.Behavior_Grid, sizeof(Data.Behavior_Grid), 1, File);
-	fwrite(Data.Wiring_Grid, sizeof(Data.Wiring_Grid), 1, File);
-	fwrite(Data.Plumbing_Grid, sizeof(Data.Plumbing_Grid), 1, File);
 	fwrite(Data.Items_Grid, sizeof(Data.Items_Grid), 1, File);
 	fwrite(Data.Temperature_Grid, sizeof(Data.Temperature_Grid), 1, File);
-	for (int X = 0; X < ktn_grid_size; X++) {
-		for (int Y = 0; Y < ktn_grid_size; Y++) {
-			for (int Z = 0; Z < 3; Z++) {
-				fwrite(&(float){ Data.Animation_Grid[X][Y][Z] }, sizeof(float), 1, File);
-			}
-		}
-	}
-	for (int X = 0; X < ktn_grid_size; X++) {
-		for (int Y = 0; Y < ktn_grid_size; Y++) {
-			for (int Z = 0; Z < 7; Z++) {
-				fwrite(&(float){ Data.Data_Grid[X][Y][Z] }, sizeof(float), 1, File);
-			}
-		}
-	}
-	for (int X = 0; X < ktn_grid_size; X++) {
-		for (int Y = 0; Y < ktn_grid_size; Y++) {
-			for (int Z = 0; Z < 16; Z++) {
-				fwrite(&(float){ Data.Settings_Grid[X][Y][Z] }, sizeof(float), 1, File);
-			}
-		}
-	}
+	fwrite(Data.Animation_Grid, sizeof(float), ktn_sqr(ktn_grid_size) * 32, File);
+	fwrite(Data.Data_Grid, sizeof(float), ktn_sqr(ktn_grid_size) * 7, File);
+	fwrite(Data.Settings_Grid, sizeof(float), ktn_sqr(ktn_grid_size) * 16, File);
 	fwrite(&Wires.Length, sizeof(int64_t), 1, File);
 	fwrite(&Pipes.Length, sizeof(int64_t), 1, File);
 	for (int C1 = 0; C1 < 2; C1++) {
@@ -68,18 +47,6 @@ bool Save_Data(int Slot) {
 			fwrite(&(int16_t){ Subbridge.X_Offset }, sizeof(int16_t), 1, File);
 			fwrite(&(int16_t){ Subbridge.Y_Offset }, sizeof(int16_t), 1, File);
 			fputc((char)Subbridge.Orienation, File);
-		}
-	}
-	for (int C1 = 0; C1 < ktn_fishlinks; C1++) {
-		fputc((char)Fishlinks[C1].Allocated, File);
-		fputc((char)Fishlinks[C1].Autofill, File);
-		fputc((char)((Fishlinks[C1].Type) ? Fishlinks[C1].Type->Identifier : -1), File);
-		fwrite(&(float){ Fishlinks[C1].Nutrition }, sizeof(float), 1, File);
-		fwrite(&(int16_t){ Fishlinks[C1].Size }, sizeof(int16_t), 1, File);
-		fwrite(&(int16_t){ Fishlinks[C1].Fish_Ct }, sizeof(int16_t), 1, File);
-		for (int C2 = 0; C2 < Fishlinks[C1].Fish_Ct; C2++) {
-			fwrite(&(float){ Fishlinks[C1].Fish[C2].Damage }, sizeof(float), 1, File);
-			fwrite(&(int16_t){ Fishlinks[C1].Fish[C2].Growth }, sizeof(int16_t), 1, File);
 		}
 	}
 	fwrite(Data.Processing_Grid, sizeof(Data.Processing_Grid), 1, File);
@@ -100,7 +67,6 @@ bool Save_Data(int Slot) {
 		fputc((char)Docklinks[C1].Allocated, File);
 		fwrite(Docklinks[C1].Items, sizeof(char), sizeof(Docklinks[C1].Items), File);
 	}
-	fwrite(Data.Animation_Grid, sizeof(float), ktn_sqr(ktn_grid_size) * 16, File);
 	fclose(File);
 	return true;
 }
@@ -117,129 +83,52 @@ bool Load_Data(int Slot) {
 	if (ftell(File) > 0) {
 		rewind(File);
 		uint8_t Version = (uint8_t)fgetc(File);
-		if (Version >= 0) {
-			Data.Day = (uint8_t)fgetc(File);
-			Data.CMD_Placed = (bool)fgetc(File);
-			fread(&Data.Time, sizeof(uint16_t), 1, File);
-			fread(&Data.Funds, sizeof(int64_t), 1, File);
-			fread(Data.Visual_Grid, sizeof(Data.Visual_Grid), 1, File);
-			fread(Data.Behavior_Grid, sizeof(Data.Behavior_Grid), 1, File);
-			fread(Data.Wiring_Grid, sizeof(Data.Wiring_Grid), 1, File);
-			fread(Data.Plumbing_Grid, sizeof(Data.Plumbing_Grid), 1, File);
-			if (Version >= 4) {
-				fread(Data.Items_Grid, sizeof(Data.Items_Grid), 1, File);
-			} else {
-				memset(Data.Items_Grid, 0, sizeof(Data.Items_Grid));
-				int Sink[64][64];
-				for (int X = 0; X < ktn_grid_size; X++) {
-					for (int Y = 0; Y < ktn_grid_size; Y++) {
-						fread(&Sink[X][Y], sizeof(int32_t), 1, File);
-					}
-				}
+		Data.Day = (uint8_t)fgetc(File);
+		Data.CMD_Placed = (bool)fgetc(File);
+		fread(&Data.Time, sizeof(uint16_t), 1, File);
+		fread(&Data.Funds, sizeof(int64_t), 1, File);
+		fread(Data.Visual_Grid, sizeof(Data.Visual_Grid), 1, File);
+		fread(Data.Items_Grid, sizeof(Data.Items_Grid), 1, File);
+		fread(Data.Temperature_Grid, sizeof(Data.Temperature_Grid), 1, File);
+		fread(Data.Animation_Grid, sizeof(float), ktn_sqr(ktn_grid_size) * 32, File);
+		fread(Data.Data_Grid, sizeof(float), ktn_sqr(ktn_grid_size) * 7, File);
+		fread(Data.Settings_Grid, sizeof(float), ktn_sqr(ktn_grid_size) * 16, File);
+		int64_t Limiters[2];
+		fread(&Limiters[0], sizeof(int64_t), 1, File);
+		fread(&Limiters[1], sizeof(int64_t), 1, File);
+		Wires.Full_Size = 0;
+		Pipes.Full_Size = 0;
+		Wires.Length = 0;
+		Pipes.Length = 0;
+		for (int C1 = 0; C1 < 2; C1++) {
+			for (int C2 = 0; C2 < Limiters[C1]; C2++) {
+				Bridge Subbridge = { };
+				Subbridge.Filled = (bool)fgetc(File);
+				Subbridge.X1 = (int8_t)fgetc(File);
+				Subbridge.Y1 = (int8_t)fgetc(File);
+				Subbridge.X2 = (int8_t)fgetc(File);
+				Subbridge.Y2 = (int8_t)fgetc(File);
+				fread(&Subbridge.X_Offset, sizeof(int16_t), 1, File);
+				fread(&Subbridge.Y_Offset, sizeof(int16_t), 1, File);
+				Subbridge.Orienation = (int8_t)fgetc(File);
+				Push_Bridge(((C1 == 0) ? &Wires : &Pipes), Subbridge);
 			}
-			fread(Data.Temperature_Grid, sizeof(Data.Temperature_Grid), 1, File);
-			for (int X = 0; X < ktn_grid_size; X++) {
-				for (int Y = 0; Y < ktn_grid_size; Y++) {
-					for (int Z = 0; Z < 3; Z++) {
-						fread(&Data.Animation_Grid[X][Y][Z], sizeof(float), 1, File);
-					}
-				}
-			}
-			for (int X = 0; X < ktn_grid_size; X++) {
-				for (int Y = 0; Y < ktn_grid_size; Y++) {
-					for (int Z = 0; Z < 7; Z++) {
-						fread(&Data.Data_Grid[X][Y][Z], sizeof(float), 1, File);
-					}
-				}
-			}
-			for (int X = 0; X < ktn_grid_size; X++) {
-				for (int Y = 0; Y < ktn_grid_size; Y++) {
-					for (int Z = 0; Z < 16; Z++) {
-						fread(&Data.Settings_Grid[X][Y][Z], sizeof(float), 1, File);
-					}
-				}
-			}
-			int64_t Limiters[2];
-			fread(&Limiters[0], sizeof(int64_t), 1, File);
-			fread(&Limiters[1], sizeof(int64_t), 1, File);
-			Wires.Full_Size = 0;
-			Pipes.Full_Size = 0;
-			Wires.Length = 0;
-			Pipes.Length = 0;
-			for (int C1 = 0; C1 < 2; C1++) {
-				for (int C2 = 0; C2 < Limiters[C1]; C2++) {
-					Bridge Subbridge = { };
-					Subbridge.Filled = (bool)fgetc(File);
-					Subbridge.X1 = (int8_t)fgetc(File);
-					Subbridge.Y1 = (int8_t)fgetc(File);
-					Subbridge.X2 = (int8_t)fgetc(File);
-					Subbridge.Y2 = (int8_t)fgetc(File);
-					fread(&Subbridge.X_Offset, sizeof(int16_t), 1, File);
-					fread(&Subbridge.Y_Offset, sizeof(int16_t), 1, File);
-					Subbridge.Orienation = (int8_t)fgetc(File);
-					Push_Bridge(((C1 == 0) ? &Wires : &Pipes), Subbridge);
+		}
+		fread(Data.Processing_Grid, sizeof(Data.Processing_Grid), 1, File);
+		int Owned_Perks = (int)fgetc(File);
+		for (int C1 = 0; C1 < Owned_Perks; C1++) {
+			char Buffer[64];
+			fread(&Buffer, 64, 1, File);
+			for (int C2 = 0; C2 < Core.Perks; C2++) {
+				if (ktn_stricmp(Buffer, Metadata.Perks[C1].Index)) {
+					Metadata.Perks[C1].Owned = true;
 				}
 			}
 		}
-		if (Version >= 1) {
-			for (int C1 = 0; C1 < ktn_fishlinks; C1++) {
-				Fishlinks[C1].Allocated = (bool)fgetc(File);
-				Fishlinks[C1].Autofill = (bool)fgetc(File);
-				Fishlinks[C1].Type = Get_Fish((int)fgetc(File));
-				if (!Fishlinks[C1].Type) {
-					Fishlinks[C1].Type = &Metadata.Fish[0];
-				}
-				fread(&Fishlinks[C1].Nutrition, sizeof(float), 1, File);
-				fread(&Fishlinks[C1].Size, sizeof(int16_t), 1, File);
-				fread(&Fishlinks[C1].Fish_Ct, sizeof(int16_t), 1, File);
-				ktn_free(Fishlinks[C1].Fish);
-				Fishlinks[C1].Fish = calloc(Fishlinks[C1].Fish_Ct, sizeof(struct Subfish));
-				for (int C2 = 0; C2 < Fishlinks[C1].Fish_Ct; C2++) {
-					fread(&Fishlinks[C1].Fish[C2].Damage, sizeof(float), 1, File);
-					fread(&Fishlinks[C1].Fish[C2].Growth, sizeof(int16_t), 1, File);
-				}
-			}
-		} else {
-			memset(Fishlinks, 0, sizeof(Fishlinks));
-		}
-		if (Version >= 2) {
-			fread(Data.Processing_Grid, sizeof(Data.Processing_Grid), 1, File);
-			int Owned_Perks = (int)fgetc(File);
-			for (int C1 = 0; C1 < Owned_Perks; C1++) {
-				char Buffer[64];
-				fread(&Buffer, 64, 1, File);
-				for (int C2 = 0; C2 < Core.Perks; C2++) {
-					if (ktn_stricmp(Buffer, Metadata.Perks[C1].Index)) {
-						Metadata.Perks[C1].Owned = true;
-					}
-				}
-			}
-		} else {
-			memset(Data.Processing_Grid, 0, sizeof(Data.Processing_Grid));
-		}
-		if (Version >= 3) {
-			Interface.Slider_Positions[15] = (int)fgetc(File);
-		} else {
-			Interface.Slider_Positions[15] = 1;
-		}
-		if (Version >= 5) {
-			for (int C1 = 0; C1 < ktn_docklinks; C1++) {
-				Docklinks[C1].Allocated = (bool)fgetc(File);
-				fread(Docklinks[C1].Items, sizeof(char), sizeof(Docklinks[C1].Items), File);
-			}
-		} else {
-			memset(Docklinks, 0, sizeof(Docklinks));
-		}
-		if (Version >= 6) {
-			fread(Data.Animation_Grid, sizeof(float), ktn_sqr(ktn_grid_size) * 16, File);
-		} else {
-			for (int X = 0; X < ktn_grid_size; X++) {
-				for (int Y = 0; Y < ktn_grid_size; Y++) {
-					for (int Z = 0; Z < 16; Z++) {
-						Data.Animation_Grid[X][Y][Z] = ktn_invalid;
-					}
-				}
-			}
+		Interface.Slider_Positions[15] = (int)fgetc(File);
+		for (int C1 = 0; C1 < ktn_docklinks; C1++) {
+			Docklinks[C1].Allocated = (bool)fgetc(File);
+			fread(Docklinks[C1].Items, sizeof(char), sizeof(Docklinks[C1].Items), File);
 		}
 	} else {
 		Save_Data(Slot);
@@ -252,9 +141,9 @@ bool Load_Data(int Slot) {
 
 void Reset_Tile(Point Pos) {
 	strcpy(Data.Visual_Grid[pt(Pos)], ktn_strzero);
-	Data.Behavior_Grid[pt(Pos)] = ktn_invalid;
 	Data.Wiring_Grid[pt(Pos)] = ktn_invalid;
 	Data.Plumbing_Grid[pt(Pos)] = ktn_invalid;
+	Data.Types_Grid[pt(Pos)] = T_Any;
 	strncpy(Data.Items_Grid[pt(Pos)], Metadata.Null_Item.Index, 64);
 	Data.Temperature_Grid[pt(Pos)] = ktn_room_temp;
 	memset(Data.Data_Grid[pt(Pos)], 0, sizeof(Data.Data_Grid[pt(Pos)]));
@@ -283,10 +172,6 @@ void Reset_Statistics() {
 	Clear_Bridges(&Pipes);
 	Bake_Lights();
 	Get_Chains();
-	for (int C1 = 0; C1 < 16; C1++) {
-		ktn_free(Fishlinks[C1].Fish);
-	}
-	memset(Fishlinks, 0, sizeof(Fishlinks));
 	memset(Docklinks, 0, sizeof(Docklinks));
 }
 

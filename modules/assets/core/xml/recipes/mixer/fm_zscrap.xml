@@ -32,6 +32,7 @@
 			<Item>liquid_salt</Item>
 			<Volume>2</Volume>
 			<Temp>1600</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>none</Item>
@@ -41,7 +42,7 @@
 		<Output>
 			<Item>zirconium_scraps</Item>
 			<Volume>0.8</Volume>
-			<Temp>?</Temp>
+			<Temp>780</Temp>
 		</Output>
 	</Outputs>
 </Recipe>

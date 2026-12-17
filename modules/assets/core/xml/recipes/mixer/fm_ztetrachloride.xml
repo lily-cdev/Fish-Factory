@@ -32,6 +32,7 @@
 			<Item>carbon_monoxide</Item>
 			<Volume>0.75</Volume>
 			<Temp>710</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>none</Item>

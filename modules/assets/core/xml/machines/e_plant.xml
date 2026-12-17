@@ -12,9 +12,11 @@
 	<Height>2</Height>
 	<Power_Type>in</Power_Type>
 	<Power_Capacity>520000</Power_Capacity>
-	<Anchor_X>0</Anchor_X>
-	<Anchor_Y>0</Anchor_Y>
+	<Anchor_X>104</Anchor_X>
+	<Anchor_Y>25</Anchor_Y>
 	<Rot_ID />
+	<Has_Recipes />
+	<Shorthand>electrolytic_cell</Shorthand>
 	<Fluid_Processor />
 	<Input_Ct>1</Input_Ct>
 	<Inputs>

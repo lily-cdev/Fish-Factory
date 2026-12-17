@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Recipe>
+	<Index>cnc_rotors</Index>
+	<Type>both</Type>
+	<Time>10</Time>
+	<Power>30000</Power>
+	<Parent>signal_tower</Parent>
+	<Inputs>
+		<Input>
+			<Item>iron_rod</Item>
+			<Volume>2</Volume>
+		</Input>
+		<Input>
+			<Item>steel_sheets</Item>
+			<Volume>1.3</Volume>
+		</Input>
+		<Input>
+			<Item>rivets</Item>
+			<Volume>0.5</Volume>
+		</Input>
+		<Input>
+			<Item>none</Item>
+			<Volume>0.0</Volume>
+		</Input>
+		<Input>
+			<Item>none</Item>
+			<Volume>0.0</Volume>
+		</Input>
+		<Input>
+			<Item>none</Item>
+			<Volume>0.0</Volume>
+		</Input>
+	</Inputs>
+	<Outputs>
+		<Output>
+			<Item>rotors</Item>
+			<Volume>3.8</Volume>
+			<Temp>95</Temp>
+		</Output>
+		<Output>
+			<Item>none</Item>
+			<Volume>0.0</Volume>
+			<Temp>65</Temp>
+		</Output>
+	</Outputs>
+</Recipe>

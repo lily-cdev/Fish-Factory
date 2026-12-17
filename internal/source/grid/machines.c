@@ -1,15 +1,43 @@
 #include <grid.h>
 
-bool (*Placing_Functions[])(Point Pos) = {
-	Place_Reinforced_Pipe, Place_Submarine_Dock, Place_Spawning_Pool, Place_Spawning_Controller, Place_Spawning_Output, Place_Spawning_Input,
-	Place_Large_Pipe, Place_Heat_Exchanger, Place_Money_Generator, Place_Fluid_Generator, Place_Turbine_Input, Place_Turbine_Impulse, Place_Power_Generator,
-	Place_Belt, Place_CNC
+void (*Placing_Functions[])(Point Pos) = {
+	Place_Submarine_Dock, Place_Heat_Exchanger, Place_Money_Generator, Place_Fluid_Generator, Place_Turbine_Input, Place_Turbine_Impulse, Place_Power_Generator,
+	Place_CNC
 };
 
-const char* Placing_Registers[] = {
-	"heavy_pipe", "sub_dock", "spawning_pool", "spawning_controller", "spawning_output", "spawning_input", "large_pipe", "hx", "money_cheat", "fluid_cheat",
-	"turbine_input", "turbine_impulse", "power_cheat", "belt", "signal_tower"
-};
+const char* Placing_Registers[] = { "sub_dock", "hx", "money_cheat", "fluid_cheat", "turbine_input", "turbine_impulse", "power_cheat", "signal_tower" };
+
+void Terminate_Audio(Point Pos) {
+	for (int C1 = 0; C1 < Core.Machines; C1++) {
+		if (!Metadata.Machines[C1].Has_Audio) {
+			continue;
+		}
+		ma_result Result = ma_sound_stop(&Data.Audio_Grid[pt(Pos)][C1]);
+		if (Result != MA_SUCCESS) {
+			printf("oops\n");
+		}
+		Result = ma_sound_seek_to_pcm_frame(&Data.Audio_Grid[pt(Pos)][C1], 0);
+		if (Result != MA_SUCCESS) {
+			printf("oops v2\n");
+		}
+	}
+}
+
+bool Is_Placeable(Point Pos) {
+	if (Data.CMD_Placed && Interface.Item->Command) {
+		return false;
+	}
+	if (Interface.Item->Prerequisite && !Interface.Item->Prerequisite->Owned) {
+		return false;
+	}
+	if (Interface.Item->Edge_Needed && Pos.Y != 0) {
+		return false;
+	}
+	if (Dock_Ct >= 16 && ktn_stricmp(Interface.Item->Index, "sub_dock")) {
+		return false;
+	}
+	return true;
+}
 
 Point Find_Linked(const char* Index, Point Parent) {
 	Point Pos;
@@ -29,7 +57,7 @@ Point Find_Linked(const char* Index, Point Parent) {
 }
 
 bool Match_Pipe(Point Pos, Point Og, int Direction, int Target, char* Machines[]) {
-	bool Yield = Is_Bound(Pos) && ((Data.Plumbing_Grid[pt(Pos)] == Direction || Data.Plumbing_Grid[pt(Pos)] == Any) || Data.Behavior_Grid[pt(Pos)] == Target);
+	bool Yield = Is_Bound(Pos) && ((Data.Plumbing_Grid[pt(Pos)] == Direction || Data.Plumbing_Grid[pt(Pos)] == Any));
 	bool Unconnected = true;
 	for (int C1 = 0; C1 < Pipes.Length; C1++) {
 		if (!Pipes.Data[C1].Filled) {
@@ -215,21 +243,6 @@ void Update_Grid() {
 				char Carrier[64];
 				snprintf(Carrier, sizeof(Carrier), "spawning_pool_%i", Mod_Detection(Pos, 4, false, Params));
 				strcpy(Temporary_Grid[pt(Pos)], Carrier);
-			} else if (ktn_stricmp(Machine->Index, "spawning_controller")) {
-				Temporary.First_Coordinate = Pos;
-				int ID = Data.Settings_Grid[pt(Pos)][5];
-				Fishlinks[ID].Size = Find_Modular_Size(Pos, "spawning_pool", "spawning_controller", "spawning_output", "spawning_input");
-				if (Fishlinks[ID].Size < 0) {
-					Fishlinks[ID].Size = -2;
-				}
-				if (Temporary.Modular1_Requirement != 1) {
-					Fishlinks[ID].Size = (Temporary.Modular1_Requirement < 1) ? -3 : -4;
-				}
-				if (Temporary.Modular2_Requirement != 1) {
-					Fishlinks[ID].Size = (Temporary.Modular2_Requirement < 1) ? -5 : -6;
-				}
-				Temporary.Modular1_Requirement = 0;
-				Temporary.Modular2_Requirement = 0;
 			} else if (ktn_stricmp(Machine->Index, "large_pipe")) {
 				char Carrier[64];
 				snprintf(Carrier, sizeof(Carrier), "large_pipe_%i", Mod_Detection(Pos, ktn_invalid, true, NULL));
@@ -248,6 +261,35 @@ void Update_Grid() {
 	}
 }
 
+void Place_Temporaries(Point Pos) {
+	Machine_Ptr Machine = Visual_To_Machine(Data.Visual_Grid[pt(Pos)]);
+	int Rot = Visual_To_Rotation(Data.Visual_Grid[pt(Pos)]);
+	if (!Machine) {
+		return;
+	}
+	Data.Wiring_Grid[pt(Pos)] = Machine->Power_Type;
+	int Node_Cts[3] = { Machine->Input_Ct, Machine->Output_Ct, Machine->Neutral_Ct };
+	Node_Data* Node_Ptrs[3] = { Machine->Inputs, Machine->Outputs, Machine->Neutrals };
+	for (int C1 = 0; C1 < 3; C1++) {
+		for (int C2 = 0; C2 < Node_Cts[C1]; C2++) {
+			Point Tile = Rotate_Pt(Node_Ptrs[C1][C2].Pos, Machine->Size, Rot);
+			Tile.X += Pos.X;
+			Tile.Y += Pos.Y;
+			if (Node_Ptrs[C1][C2].Connection == Any) {
+				Data.Plumbing_Grid[pt(Tile)] = Any;
+			} else {
+				Data.Plumbing_Grid[pt(Tile)] = Node_Ptrs[C1][C2].Connection + Rot;
+				if (Data.Plumbing_Grid[pt(Tile)] > Down) {
+					Data.Plumbing_Grid[pt(Tile)] -= 4;
+				}
+			}
+			Data.Settings_Grid[pt(Tile)][0] = Node_Ptrs[C1][C2].Flow;
+			Data.Data_Grid[pt(Tile)][Fluid_Cap] = Node_Ptrs[C1][C2].Cap;
+			Data.Types_Grid[pt(Tile)] = Node_Ptrs[C1][C2].Type;
+		}
+	}
+}
+
 void Build_Grid() {
 	for (int Column = 0; Column < ktn_grid_size; Column++) {
 		Rects.Tile_1x1.x = ktn_fscale((Column * Core.Tile_Size) - Core.Camera.X);
@@ -256,15 +298,13 @@ void Build_Grid() {
 			if (!Detect_Mouse_Collision(Rects.Tile_1x1)) {
 				continue;
 			}
-			if (!ktn_stricmp(Data.Visual_Grid[Column][Row], ktn_strzero)) {
+			Point Pos = { Column, Row };
+			if (!ktn_stricmp(Data.Visual_Grid[pt(Pos)], ktn_strzero)) {
 				return;
 			}
 			int Rotation = (Interface.Item->Quirks[Q_Non_Rotatable]) ? 0 : Interface.Rotation;
-			Point Pos = { Column, Row };
 			Point Size = Interface.Item->Size;
-			if ((Data.CMD_Placed && Interface.Item->Command) || (Interface.Item->Edge_Needed && Row != 0) || (Interface.Item->Prerequisite &&
-				!Interface.Item->Prerequisite->Owned) || (Pool_Ct >= 16 && ktn_stricmp(Interface.Item->Index, "spawning_controller")) || (Dock_Ct >= 16 &&
-				ktn_stricmp(Interface.Item->Index, "sub_dock"))) {
+			if (!Is_Placeable(Pos)) {
 				return;
 			}
 			if (ktn_evn(Rotation)) {
@@ -282,60 +322,38 @@ void Build_Grid() {
 			}
 			for (int C1 = 0; C1 < sizeof(Placing_Functions) / sizeof(Placing_Functions[0]); C1++) {
 				if (ktn_stricmp(Interface.Item->Index, Placing_Registers[C1])) {
-					if (!Placing_Functions[C1](Pos)) {
-						return;
-					}
+					Placing_Functions[C1](Pos);
 				}
 			}
-			Data.Wiring_Grid[Column][Row] = Interface.Item->Power_Type;
+			if (Interface.Item->Visual_Type == I_Single) {
+				strcpy(Data.Visual_Grid[pt(Pos)], Interface.Item->Visual_ID1);
+			} else if (Interface.Item->Visual_Type == I_Rot) {
+				strcpy(Data.Visual_Grid[pt(Pos)], Interface.Item->Visual_ID4[Rotation]);
+			} else if (Interface.Item->Visual_Type == I_Mod) {
+				strcpy(Data.Visual_Grid[pt(Pos)], Interface.Item->Visual_ID17[0]);
+			}
+			Place_Temporaries(Pos);
 			if (Interface.Item->Power_Type != F_None) {
-				Data.Data_Grid[Column][Row][Power_Cap] = Interface.Item->Power_Capacity;
+				Data.Data_Grid[pt(Pos)][Power_Cap] = Interface.Item->Power_Capacity;
 				Point_f Anchor = (Point_f){
 					(float)Interface.Item->Anchor.X,
 					(float)Interface.Item->Anchor.Y
 				};
 				if (ktn_evn(Rotation)) {
-					Data.Data_Grid[Column][Row][5] = (Rotation == 0) ? Anchor.X : (Size.X * 40.0f) - Anchor.X;
-					Data.Data_Grid[Column][Row][6] = (Rotation == 0) ? Anchor.Y : (Size.Y * 40.0f) - Anchor.Y;
+					Data.Data_Grid[pt(Pos)][5] = (Rotation == 0) ? Anchor.X : (Size.X * 40.0f) - Anchor.X;
+					Data.Data_Grid[pt(Pos)][6] = (Rotation == 0) ? Anchor.Y : (Size.Y * 40.0f) - Anchor.Y;
 				} else {
-					Data.Data_Grid[Column][Row][5] = (Rotation == 1) ? (Size.Y * 40.0f) - Anchor.Y : Anchor.Y;
-					Data.Data_Grid[Column][Row][6] = (Rotation == 1) ? Anchor.X : (Size.X * 40.0f) - Anchor.X;
+					Data.Data_Grid[pt(Pos)][5] = (Rotation == 1) ? (Size.Y * 40.0f) - Anchor.Y : Anchor.Y;
+					Data.Data_Grid[pt(Pos)][6] = (Rotation == 1) ? Anchor.X : (Size.X * 40.0f) - Anchor.X;
 				}
 			}
 			Data.Funds -= Interface.Queried_Price;
-			if (Interface.Item->Visual_Type == I_Single) {
-				strcpy(Data.Visual_Grid[Column][Row], Interface.Item->Visual_ID1);
-			} else if (Interface.Item->Visual_Type == I_Rot) {
-				strcpy(Data.Visual_Grid[Column][Row], Interface.Item->Visual_ID4[Rotation]);
-			} else if (Interface.Item->Visual_Type == I_Mod) {
-				strcpy(Data.Visual_Grid[Column][Row], Interface.Item->Visual_ID17[0]);
-			}
 			if (Interface.Item->Command) {
 				Data.CMD_Placed = true;
 			}
-			int Node_Cts[3] = { Interface.Item->Input_Ct, Interface.Item->Output_Ct, Interface.Item->Neutral_Ct };
-			Node_Data* Node_Ptrs[3] = { Interface.Item->Inputs, Interface.Item->Outputs, Interface.Item->Neutrals };
-			for (int C1 = 0; C1 < 3; C1++) {
-				for (int C2 = 0; C2 < Node_Cts[C1]; C2++) {
-					Point Tile = Rotate_Pt(Node_Ptrs[C1][C2].Pos, Interface.Item->Size, Interface.Rotation);
-					Tile.X += Column;
-					Tile.Y += Row;
-					if (Node_Ptrs[C1][C2].Connection == Any) {
-						Data.Plumbing_Grid[pt(Tile)] = Any;
-					} else {
-						Data.Plumbing_Grid[pt(Tile)] = Node_Ptrs[C1][C2].Connection + Interface.Rotation;
-						if (Data.Plumbing_Grid[pt(Tile)] > Down) {
-							Data.Plumbing_Grid[pt(Tile)] -= 4;
-						}
-					}
-					Data.Settings_Grid[pt(Tile)][0] = Node_Ptrs[C1][C2].Flow;
-					Data.Data_Grid[pt(Tile)][Fluid_Cap] = Node_Ptrs[C1][C2].Cap;
-					Data.Types_Grid[pt(Tile)] = Node_Ptrs[C1][C2].Type;
-				}
-			}
 			Update_Grid();
 			Recast_Machines();
-			Bake_Light((Point){ Column, Row });
+			Bake_Light(Pos);
 			Get_Chains();
 			Find_Effect();
 			return;
@@ -349,17 +367,13 @@ void Remove_Machine(Point Pos) {
 		return;
 	}
 	Data.Funds += (int)(floorf(Target->Price * 0.75f));
+	Terminate_Audio(Pos);
 	int Width;
 	int Height;
 	ID_To_Size(Target, Visual_To_Rotation(Data.Visual_Grid[pt(Pos)]), &Width, &Height);
 	if (Width == 1 && Height == 1) {
 		Wipe_Tile(Pos);
 		Reset_Tile(Pos);
-		if (ktn_stricmp(Target->Index, "spawning_controller")) {
-			Fishlinks[(int)Data.Settings_Grid[pt(Pos)][5]].Allocated = false;
-			ktn_free(Fishlinks[(int)Data.Settings_Grid[pt(Pos)][5]].Fish);
-			Pool_Ct--;
-		}
 		if (Interface.Item->Command) {
 			Data.CMD_Placed = false;
 		}

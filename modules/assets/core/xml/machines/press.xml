@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Machine>
+	<Name>press</Name>
+	<Desc>Presses soft materials into a variety of shapes.</Desc>
+	<Index>press</Index>
+	<Parent>processing</Parent>
+	<Texture_Type>rl_drag</Texture_Type>
+	<Start>0.7</Start>
+	<Return>1.0</Return>
+	<End>1.0</End>
+	<Delta>19</Delta>
+	<Path>core/images/machines/press</Path>
+	<Price>30</Price>
+	<Fee>1</Fee>
+	<Width>2</Width>
+	<Height>1</Height>
+	<Power_Type>in</Power_Type>
+	<Power_Capacity>32000</Power_Capacity>
+	<Anchor_X>68</Anchor_X>
+	<Anchor_Y>20</Anchor_Y>
+	<Rot_ID />
+	<Has_Recipes />
+	<Shorthand>press</Shorthand>
+	<Fluid_Processor />
+	<Input_Ct>1</Input_Ct>
+	<Inputs>
+		<Input>
+			<X>0</X>
+			<Y>0</Y>
+			<Dir>left</Dir>
+			<Cap>3</Cap>
+			<Type>solid</Type>
+		</Input>
+	</Inputs>
+	<Output_Ct>1</Output_Ct>
+	<Outputs>
+		<Output>
+			<X>1</X>
+			<Y>0</Y>
+			<Dir>right</Dir>
+			<Cap>3</Cap>
+			<Type>solid</Type>
+		</Output>
+	</Outputs>
+	<Neutral_Ct>0</Neutral_Ct>
+</Machine>

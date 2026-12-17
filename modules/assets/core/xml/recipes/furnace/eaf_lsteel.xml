@@ -21,6 +21,7 @@
 			<Item>wet_waste</Item>
 			<Volume>0.5</Volume>
 			<Temp>1200</Temp>
+			<Byproduct />
 		</Output>
 		<Output>
 			<Item>liquid_steel</Item>

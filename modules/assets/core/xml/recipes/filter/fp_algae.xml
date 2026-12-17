@@ -27,6 +27,7 @@
 			<Item>wet_waste</Item>
 			<Volume>5</Volume>
 			<Temp>68</Temp>
+			<Byproduct />
 		</Output>
 	</Outputs>
 </Recipe>

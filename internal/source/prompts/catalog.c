@@ -3,7 +3,6 @@
 void Render_Catalog(Point Pos) {
 	int Index;
 	Render_Box((Point){ 10, 10 }, 620, 340, Colors.Light_Grey, Colors.Dark_Grey);
-	Render_Texture(Textures.Recipe_Content, &Rects.Recipe_Content);
 	//render custom box with outside bound
 	if (Interface.Subprompt_Identifier == ktn_invalid) {
 		Index = 0;
@@ -61,8 +60,8 @@ void Render_Catalog(Point Pos) {
 			Index++;
 		}
 	} else {
-		int Offset = 60;
 		int Index = Interface.Subprompt_Identifier;
+		int Offset = 60 - Temporary.Catalog_Scroll;
 		char Candidate[256];
 		int Number = 1;
 		for (int C1 = 0; C1 < Core.Recipes; C1++) {
@@ -76,7 +75,11 @@ void Render_Catalog(Point Pos) {
 			char Buffer[128];
 			char Subbuffer[64];
 			Abbreviate_Number(Metadata.Recipes[C1].Power / Metadata.Recipes[C1].Time, Subbuffer, sizeof(Subbuffer));
-			snprintf(Buffer, sizeof(Buffer), "%i -> %sW, %is", Number, Subbuffer, Metadata.Recipes[C1].Time);
+			snprintf(Buffer, sizeof(Buffer), "%i (%s) -> %sW, %is", Number, Metadata.Recipes[C1].Name, Subbuffer, Metadata.Recipes[C1].Time);
+			if (Metadata.Recipes[C1].Has_Cost) {
+				snprintf(Subbuffer, sizeof(Subbuffer), ", %iLA", Metadata.Recipes[C1].Cost);
+				strcat(Buffer, Subbuffer);
+			}
 			strcat(Candidate, Buffer);
 			if (Metadata.Recipes[C1].Voiding_Excess) {
 				strcat(Candidate, ", cannot overflow");
@@ -88,7 +91,9 @@ void Render_Catalog(Point Pos) {
 				Carrier->w,
 				Carrier->h
 			};
-			Render_Texture(Carrier, &Rect);
+			if (Offset > 50) {
+				Render_Texture(Carrier, &Rect);
+			}
 			ktn_free_texture(Carrier);
 			Offset += 20;
 			strncpy(Candidate, "Inputs -> ", sizeof(Candidate));
@@ -113,7 +118,9 @@ void Render_Catalog(Point Pos) {
 					Carrier->w,
 					Carrier->h
 				};
-				Render_Texture(Carrier, &Rect);
+				if (Offset > 50) {
+					Render_Texture(Carrier, &Rect);
+				}
 				ktn_free_texture(Carrier);
 				Offset += 20;
 			}
@@ -139,11 +146,17 @@ void Render_Catalog(Point Pos) {
 					Carrier->w,
 					Carrier->h
 				};
-				Render_Texture(Carrier, &Rect);
+				if (Offset > 50) {
+					Render_Texture(Carrier, &Rect);
+				}
 				ktn_free_texture(Carrier);
 				Offset += 20;
 			}
+			Set_Renderer_Color(Colors.Light_Grey);
+			SDL_RenderFillRect(Core.Renderer, &(SDL_FRect){ ktn_fscale(10), ktn_fscale(10), ktn_fscale(620), ktn_fscale(50) });
+			Clear_Renderer();
 			Number++;
 		}
 	}
+	Render_Texture(Textures.Recipe_Content, &Rects.Recipe_Content);
 }

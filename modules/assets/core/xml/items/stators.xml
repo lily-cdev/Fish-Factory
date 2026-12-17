@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<Item>
+	<Name>stators</Name>
+	<Index>stators</Index>
+	<Path>core/images/items/stators</Path>
+	<Hazard>none</Hazard>
+	<Price>20</Price>
+	<Chem_Energy>0</Chem_Energy>
+	<Solid />
+	<Belt_Path>core/images/subitems/stators</Belt_Path>
+</Item>
